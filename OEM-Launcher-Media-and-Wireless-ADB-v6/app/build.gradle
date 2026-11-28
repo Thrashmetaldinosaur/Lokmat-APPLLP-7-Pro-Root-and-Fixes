@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.appllp7.watchfacefahrenheit'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'com.appllp7.watchfacefahrenheit'
+  minSdk 26
+  targetSdk 32
+  versionCode 6
+  versionName '6.0'
+ }
+ compileOptions {
+  sourceCompatibility JavaVersion.VERSION_17
+  targetCompatibility JavaVersion.VERSION_17
+ }
+ buildTypes { release { minifyEnabled false } }
+}
+dependencies { compileOnly project(':stubs') }

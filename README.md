@@ -6,12 +6,13 @@
 
 | What you want to change | Guide / download | Status |
 | --- | --- | --- |
-| **Raise your wrist to see a large clock**; tap to dismiss; automatically rearm, optionally after reboot | [Automatic wrist-raise clock v1.2.2 (current)](Wrist-Raise-Clock-Auto-v1.2.2/README.md) · [APK](Wrist-Raise-Clock-Auto-v1.2.2/Glance-Auto-v1.2.2.apk) | Verified 20% prearmed brightness, video guard, repeated wrist raises and power-button wakes; rooted Android app |
+| **Raise your wrist to see a large clock**; tap to dismiss; automatically rearm, optionally after reboot | [Automatic wrist-raise clock v1.2.3 (current)](Wrist-Raise-Clock-Auto-v1.2.3/README.md) · [APK](Wrist-Raise-Clock-Auto-v1.2.3/Glance-Auto-v1.2.3.apk) | No media controls; gesture clock/brightness/boot behavior preserved |
+| **Stop Home crashing during VLC playback and add Wireless ADB to the watch swipe-down panel** | [OEM Launcher + Wireless ADB v6](OEM-Launcher-Media-and-Wireless-ADB-v6/README.md) · [APK](OEM-Launcher-Media-and-Wireless-ADB-v6/APPLLP7-Media-Wireless-ADB-v6.apk) | Verified first-position OEM shortcut, launcher cover-art cap and existing watch-face guards |
 | **Hide the persistent Glance clock notifications** without removing its overlay permission | [Hide overlay warning and snooze ongoing notification](Hide-Glance-Notifications/README.md) | Rooted per-channel importance=None fix; optional one-year foreground-service snooze |
 | **Show 10 app icons per page, remove the giant clock/date, and retain four favorites** | [App drawer: 10 icons, no clock (current v1.7)](App-Drawer-10-Icons-No-Clock/README.md) | Verified Vector module; current v1.7 [source and release notes](App-Drawer-10-Icons-v1.7-Current/README.md) |
 | **Make notification cards more compact** | [Smaller notification cards](Smaller-Notification-Cards/README.md) | v2 verified; denser v3 experimental |
 | **Make apps bigger in square-screen mode** on the round display | [Larger square-screen apps](Make-Square-Apps-Larger/README.md) | Verified Vector module |
-| **Show Fahrenheit in OEM weather and on watch faces** | [Fahrenheit weather + watch-face fix v2](Fahrenheit-on-Weather-and-Watchfaces/README.md) | Verified; uses the native units setting plus a Vector hook |
+| **Show Fahrenheit in OEM weather and on watch faces** | [Standalone historical fix](Fahrenheit-on-Weather-and-Watchfaces/README.md) | Launcher-scoped Fahrenheit behavior is also retained by the current v6 module |
 | **Disable unwanted factory fitness/health apps** | [Disable seven stock fitness apps](Disable-Stock-Fitness-Apps/README.md) | Verified, reversible; removes fitness functions |
 | **Enable Light Doze but leave Deep Doze off** | [Light Doze mode](Enable-Light-Doze-Mode/README.md) | Verified after full reboot; battery savings not quantified |
 | **Install a minimal black digital watch face** | [Minimal black watch face guide](Minimal-Black-Watch-Face/README.md) | Installation confirmed; watch-face assets are **not** hosted here |
@@ -20,7 +21,8 @@
 
 | Older option | Why it is here |
 | --- | --- |
-| [Automatic wrist-raise clock v1.1](Wrist-Raise-Clock-Auto-v1.1/README.md) | Historical version; current verified clock is v1.2.2 |
+| [Automatic wrist-raise clock v1.1](Wrist-Raise-Clock-Auto-v1.1/README.md) | Historical first release; current clock is v1.2.3 |
+| [Automatic wrist-raise clock v1.2.2](Wrist-Raise-Clock-Auto-v1.2.2/README.md) | Historical media guard release; v1.2.3 supersedes it |
 | [10-icon app drawer v1.6](App-Drawer-10-Icons-v1.6-Previous/README.md) | Previous working version; superseded by v1.7. **Do not install as a second module.** |
 | [Previous Fahrenheit weather polling script](Old-Fahrenheit-Weather-Script/README.md) | Historical workaround with double-conversion risks; use the current Fahrenheit fix above instead |
 | [YouTube/ReVanced automatic fullscreen v6.2](Auto-Fullscreen-YouTube-v6.2/README.md) | Previously verified Magisk approach; later disabled as redundant when ReVanced's own fullscreen setting worked |

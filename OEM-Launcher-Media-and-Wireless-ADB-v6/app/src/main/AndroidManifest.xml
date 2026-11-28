@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <application android:label="APPLLP7 Watchface + Media + Wireless ADB QS v6" android:allowBackup="false" android:hasCode="true">
+  <meta-data android:name="xposedmodule" android:value="true" />
+  <meta-data android:name="xposeddescription" android:value="Keep Fahrenheit; guard watchface nulls and oversized album-art broadcasts. Scope ONLY com.android.launcher3." />
+  <meta-data android:name="xposedminversion" android:value="93" />
+ </application>
+</manifest>
