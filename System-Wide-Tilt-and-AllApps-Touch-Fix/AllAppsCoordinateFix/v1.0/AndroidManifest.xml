@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.appllp7.allappscoordfix" android:versionCode="2" android:versionName="1.0">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32"/>
+<application android:allowBackup="false" android:label="APPLLP All Apps Coordinate Fix">
+<meta-data android:name="xposedmodule" android:value="true"/>
+<meta-data android:name="xposeddescription" android:value="Corrects app drawer raw input versus compositor-transformed local coordinates; toggleable diagnostic test."/>
+<meta-data android:name="xposedminversion" android:value="82"/>
+</application>
+</manifest>
+
+[executed on device: ZDesktop (4e0642cb-4b3b-4092-80be-655e33c6c91a)]
