@@ -82,7 +82,9 @@ public final class TileHook implements IXposedHookLoadPackage {
           if(param.args.length<1||!NAME.equals(name(param.args[0])))return;
           try{
             Context ctx=(Context)XposedHelpers.callMethod(param.thisObject,"getContext");
-            int angle=enabled(param.args[0])?20:0;
+            int target=Settings.Global.getInt(ctx.getContentResolver(),"appllp7_tilt_target_angle",25);
+            if(target<1||target>45)target=25;
+            int angle=enabled(param.args[0])?target:0;
             boolean ok=Settings.Global.putInt(ctx.getContentResolver(),KEY,angle);
             Log.i(TAG,"OEM TILE CLICK -> "+angle+" success="+ok);
           }catch(Throwable t){Log.e(TAG,"OEM tile click failed",t);}
@@ -118,5 +120,3 @@ public final class TileHook implements IXposedHookLoadPackage {
     }catch(Throwable t){Log.e(TAG,"OEM hooks install FAILED",t);}
   }
 }
-
-[executed on device: ZDesktop (4e0642cb-4b3b-4092-80be-655e33c6c91a)]

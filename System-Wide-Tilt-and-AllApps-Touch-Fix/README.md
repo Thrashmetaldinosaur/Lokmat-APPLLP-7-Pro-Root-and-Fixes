@@ -1,6 +1,6 @@
 # APPLLP 7 Pro — system-wide display tilt and correct app-drawer touch targets
 
-**Status (2026-12-09):** Global 20° compositor rotation, native video rendering and app drawer touch selection verified on the tested Android 15 watch. **The lower-left / edge clipping on the circular screen is NOT yet fully solved.**
+**Status (2026-12-10):** User-accepted 25-degree clockwise tilt with 100% compositor zoom only while tilted. OEM Tilt tile v0.2 supports a configurable target angle; the stable GlobalDisplayTilt v1.1 and All Apps touch correction are preserved. VLC video coverage matches the un-tilted round viewport closely in both Normal and Square aspect modes. **The long/square-aspect diagonal clipping is not fixed and remains a known, user-accepted limitation.**
 
 This is for the rooted LOKMAT APPLLP 7 Pro / DW Watch (product `WP_C30_VP69_OLED`, Android 15, native 466 × 466 circular panel) using Magisk + Vector/LSPosed. Do not assume other watches or firmware builds are compatible.
 
@@ -21,7 +21,7 @@ A user-confirmed physical touch test of this launcher fix passed after initial r
 | Global root display transform, **v1.0** | `com.appllp7.privilegedrootprobe` | [source](GlobalDisplayTilt/v1.0/RootProbe.java) · [manifest](GlobalDisplayTilt/v1.0/AndroidManifest.xml) · [APK](GlobalDisplayTilt/v1.0/Privileged-Root-Probe-v1.0-stable.apk) | Known-good compositor 20° transform, 1.00 scale; native video/input verified. |
 | Global root display transform, **v1.1** | same package | [source](GlobalDisplayTilt/v1.1/RootProbe.java) · [manifest](GlobalDisplayTilt/v1.1/AndroidManifest.xml) · [APK](GlobalDisplayTilt/v1.1/Privileged-Root-Probe-v1.1-stable.apk) | Installed during experimental clipping investigation; includes optional 88–100% scaling; **not validated as complete clipping fix**. Replaces v1.0, not a second module. |
 | All Apps coordinate fix, **v1.0** | `com.appllp7.allappscoordfix` | [source](AllAppsCoordinateFix/v1.0/AllAppsFix.java) · [manifest](AllAppsCoordinateFix/v1.0/AndroidManifest.xml) · [APK](AllAppsCoordinateFix/v1.0/AllApps-Coordinate-Fix-v1.0-stable.apk) | Corrects raw-vs-local icon hit testing and drawer movement; confirmed with user's finger. |
-| OEM Quick Settings Tilt tile | `com.appllp7.oemtilttile` | [source](OEMTiltTile/TileHook.java) · [manifest](OEMTiltTile/AndroidManifest.xml) · [APK](OEMTiltTile/APPLLP-OEM-Tilt-Tile.apk) | Toggles existing global Tilt setting (0°/20°) in the OEM panel. |
+| OEM Quick Settings Tilt tile **v0.2** (accepted) | com.appllp7.oemtilttile | [source](OEMTiltTile/TileHook.java) / [manifest](OEMTiltTile/AndroidManifest.xml) / [signed APK](OEMTiltTile/APPLLP-OEM-Tilt-Tile.apk) / [guide](OEMTiltTile/README.md) | 0/target-degree toggle; configurable target 25 degrees on this watch. The old fixed-20-degree APK/source are in [v0.1](OEMTiltTile/v0.1/). |
 
 This is not the older `com.appllp7.tiltmodule` view-rotation hook or the experimental `com.appllp7.drawertapfix`. Those earlier hooks should remain **disabled** to avoid overlapping behavior. The old Tilt selector *app* can remain installed if desired.
 
@@ -31,7 +31,7 @@ This is not the older `com.appllp7.tiltmodule` view-rotation hook or the experim
 2. Install the global transform APK (**choose v1.0 or v1.1, not both**), the All Apps fix APK, and optionally the OEM Tilt tile APK.
 3. In Vector, enable and scope Global Display Tilt to **System Framework / android** and All Apps Coordinate Fix to **com.android.launcher3**. Scope the OEM tile to the OEM launcher, `com.android.launcher3`. Do not scope arbitrary third-party apps.
 4. Disable the legacy per-app view-rotation module and the unsuccessful QuickCenter tap-tolerance module. Reboot to load the framework/launcher hooks.
-5. Start with angle 0°, then select 20° from the custom OEM Tilt tile. The angle selector (if already installed) can choose 15°, 20°, 30° and 45°.
+5. Start with angle 0 degrees, then use the updated OEM Tilt tile to select the saved target (25 degrees on the user-approved watch). The angle selector (if already installed) can choose 15°, 20°, 30° and 45°.
 
 ### ADB controls
 
@@ -50,9 +50,35 @@ adb shell settings put global appllp7_tilt_scale_percent 100 # normal size
 adb shell settings put global appllp7_tilt_scale_percent 92  # experimental shrink
 ```
 
-On the tested watch, v1.1 was installed with a **92% scale** while investigating clipping. Do **not** infer that 92% fully preserves all corner content; current real-watch photographs still show cut-off bottom-left Quick Settings/Spotify content.
+Historically, v1.1 was tested at a **92% scale** while investigating clipping; the accepted 2026-12-10 setup uses **100% tilt zoom**. Do **not** infer that 92% fully preserves all corner content; current real-watch photographs still show cut-off bottom-left Quick Settings/Spotify content.
 
 On this device a boot-time safety script resets the rotation angle to 0. A [template guard](GlobalDisplayTilt/tilt_boot_reset.sh) is included for inspection; review scripts carefully before using them.
+
+## Accepted 25-degree tilt and tilt-only video zoom (December 10, 2026)
+
+GlobalDisplayTilt v1.1 is unchanged. Its scale-setting observer allows a nonzero-angle compositor zoom; at angle 0 it uses native 100% regardless of this setting. The updated OEM Tilt tile v0.2 (same application package, upgrading v0.1) reads the configurable target angle instead of always setting 20 degrees.
+
+On the compatible rooted Android 15 watch, keep GlobalDisplayTilt v1.1 scoped to Android/System Framework, All Apps touch correction enabled, and OEM Tilt tile v0.2 scoped to the OEM launcher. Restart the launcher or reboot after installing the updated tile.
+
+~~~sh
+adb shell settings put global appllp7_tilt_target_angle 25
+adb shell settings put global appllp7_tilt_scale_percent 100
+adb shell settings put global appllp7_tilt_angle 25
+~~~
+
+Tapping the tile turns tilt OFF (0 degrees) or ON (the saved target, default 25 degrees in v0.2). Setting a target from 1 to 45 degrees allows fine-tuning without rebuilding the APK. See [OEM tile instructions](OEMTiltTile/README.md) for installation and rollback.
+
+**Observed VLC video coverage within the round screen**: Square mode at 0 degrees, 86.16%; at 20 degrees and old 92% tilt scale, 76.16%; at 20 degrees and new 100% tilt scale, 86.15%. Normal mode at 0 degrees, 98.82%; at 20 degrees/100%, 98.58%. The 100% zoom persisted through a full reboot, and 25 degrees was then selected and approved on the watch. The v0.2 tile was directly tested OFF/ON/OFF/ON at 0/25 degrees, but not reboot-tested separately.
+
+**Limitations:** The new zoom affects the whole interface while tilted, increasing displayed size by approximately 8.7% compared with 92% tilt scale. It does not change size at angle 0. The long/square-aspect diagonal edge cutoff persists and is accepted rather than repaired. Some video-player overlays can still reach the round bezel. Results do not guarantee compatibility with all video players.
+
+To reverse the chosen angle and tilt zoom without reinstalling anything:
+
+~~~sh
+adb shell settings put global appllp7_tilt_target_angle 20
+adb shell settings put global appllp7_tilt_scale_percent 92
+adb shell settings put global appllp7_tilt_angle 20
+~~~
 
 ## What was actually tested
 
@@ -84,6 +110,7 @@ The next work item is testing round-aware safe content bounds and interactions w
 | Global v1.0 | `8a87ab721012fca99399c509456111d8397ecabaf2b15ae5e36b07990f4a0b79` |
 | Global v1.1 | `5b434d4565c2c6a1bc1778774970e76dff65cc1eb9160c990ee6c245213186bf` |
 | All Apps v1.0 | `ca58018d6355145a1a43bf9721f16d5429a5be8cd3300542728954cbc4f1b67a` |
-| OEM Tilt tile | `6de654e11e5762186943aab6244b252fa1143c652bc83ede2880f36c3638ecf2` |
+| OEM Tilt tile v0.1 (archived) | `6de654e11e5762186943aab6244b252fa1143c652bc83ede2880f36c3638ecf2` |
+| OEM Tilt tile v0.2 (accepted) | `5d4d6a341ba16c03faec0321052022f58395811d51e1d88496471098b88f2b29` |
 
 **Privacy:** This public release intentionally excludes device identifiers, host/user paths, ADB Wi-Fi addresses, private touch recordings, raw screenshots, and the private conversation handoff ZIP.
