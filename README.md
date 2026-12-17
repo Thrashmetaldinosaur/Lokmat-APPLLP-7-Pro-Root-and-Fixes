@@ -294,3 +294,5 @@ See **[APPLLP 7 Pro project tracker](PROJECT-TRACKER.md)** for verified fixes, o
 
 
 - [RoundCascade circular HeliBoard keyboard](RoundCascade-Circular-Keyboard/README.md) — tapered 466×466 QWERTY and bottom row, tested on APPLLP 7 Pro (Dec 17, 2026).
+
+- [File Manager Plus default document picker](File-Manager-Plus-Default-Picker/README.md) — setup instructions for the 7 Pro (documented from the 5 Pro test).

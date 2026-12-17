@@ -126,3 +126,5 @@
 
 
 | RoundCascade circular keyboard | HeliBoard 4.2 custom QWERTY + functional layout tested on 7 Pro Dec 17, 2026; symbols/number layouts not yet customized. [Files and rollback](RoundCascade-Circular-Keyboard/README.md) |
+
+| File Manager Plus document picker | Instructions published based on APPLLP 5 Pro OPEN_DOCUMENT test; 7 Pro behavior still unverified. [Guide](File-Manager-Plus-Default-Picker/README.md) |
