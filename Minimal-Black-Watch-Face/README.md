@@ -1,33 +1,11 @@
-# Minimal black digital watch face — installation guide (assets not included)
+﻿# S13MinimalWeather - minimal black digital watch face
 
-**Installation instructions only:** the original third-party watch-face image assets are not redistributed in this repository.
+Actual active face recovered from the APPLLP 7 Pro on December 17, 2026. All 99 original clockskin files are included. White time/date, battery and colored weather icon with degree-only temperature.
 
-**Status: installed and active, confirmed by the watch owner on 13 November 2026.**
+[Download watch face ZIP](S13MinimalWeather-APPLLP7-Pro-v1.0.zip)
 
-This is a stock clockskin face with multiple XML and PNG assets, supplied as `Pure-Face-APPLLP7.zip`. It is not an Android app, Magisk module or Vector module.
+Extract the ZIP and run `adb -s YOUR_SERIAL push S13MinimalWeather /sdcard/clockskin/` or run ` .\Install-S13MinimalWeather.ps1 -Serial YOUR_SERIAL `. Long-press the face, refresh the selector and select S13MinimalWeather. If needed restart the launcher or reboot. Roll back by selecting another face.
 
-## Deployment from a copy of the package
+For Fahrenheit use the separate [7 Pro Fahrenheit hook](../Fahrenheit-on-Weather-and-Watchfaces/README.md). Do not install the 5 Pro hook on the 7 Pro.
 
-The ZIP includes a `DigitalPureBlack/` directory with `clock_skin.xml`, `clock_skin_model.png`, additional layout XMLs and image files. With an authorized USB connection:
-
-```powershell
-adb devices
-adb shell mkdir -p /sdcard/clockskin
-adb push ".\DigitalPureBlack" /sdcard/clockskin/
-```
-
-If more than one ADB device is connected, use **your own** serial in `adb -s <WATCH_SERIAL> ...` rather than relying on a default selection.
-
-On the watch, long-press the active watch face; scroll to the end of the watch-face list and refresh, then select the new face. Return to another face via the same selector for rollback.
-
-The original user-supplied Windows batch script hard-coded a personal device serial and absolute local platform-tools path, so it must **not** be copied verbatim into public guides.
-
-## Distribution and compatibility
-
-- The original watch-face ZIP SHA-256 (reference only) was `4255c34cb4d1a3459b4d896aa0a0f7fc214b08084c8aecb8012ce950ac8d8cb2`.
-- **Binary face assets are not attached to this GitHub page.** This is a reproducible install record for a user-supplied asset package, not an assertion that the README alone is an installable face.
-- Do not share other owners' watchfaces or redistribute third-party images/fonts unless permission allows.
-- No verified compatibility outside the owner's 466×466 APPLLP 7 Pro / Android 15 build.
-- The current display uses native 182 DPI, important to the separate YouTube fullscreen v6.2 module.
-
-See [project tracker](../PROJECT-TRACKER.md) for ongoing interface work.
+![Actual APPLLP 7 Pro face](verified-APPLLP7.png)

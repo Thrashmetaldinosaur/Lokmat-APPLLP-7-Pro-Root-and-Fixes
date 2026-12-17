@@ -1,4 +1,4 @@
-# LOKMAT APPLLP 7 Pro — Root guide and practical fixes
+﻿# LOKMAT APPLLP 7 Pro â€” Root guide and practical fixes
 
 ## Find a fix
 
@@ -6,14 +6,14 @@
 
 | What you want to change | Guide / download | Status |
 | --- | --- | --- |
-| **Raise your wrist to see a large clock**; tap to dismiss; automatically rearm, optionally after reboot | [Automatic wrist-raise clock v1.2.3 (current)](Wrist-Raise-Clock-Auto-v1.2.3/README.md) · [APK](Wrist-Raise-Clock-Auto-v1.2.3/Glance-Auto-v1.2.3.apk) | No media controls; gesture clock/brightness/boot behavior preserved |
-| **Stop Home crashing during VLC playback and add Wireless ADB to the watch swipe-down panel** | [OEM Launcher + Wireless ADB v6](OEM-Launcher-Media-and-Wireless-ADB-v6/README.md) · [APK](OEM-Launcher-Media-and-Wireless-ADB-v6/APPLLP7-Media-Wireless-ADB-v6.apk) | Verified first-position OEM shortcut, launcher cover-art cap and existing watch-face guards |
+| **Raise your wrist to see a large clock**; tap to dismiss; automatically rearm, optionally after reboot | [Automatic wrist-raise clock v1.2.3 (current)](Wrist-Raise-Clock-Auto-v1.2.3/README.md) Â· [APK](Wrist-Raise-Clock-Auto-v1.2.3/Glance-Auto-v1.2.3.apk) | No media controls; gesture clock/brightness/boot behavior preserved |
+| **Stop Home crashing during VLC playback and add Wireless ADB to the watch swipe-down panel** | [OEM Launcher + Wireless ADB v6](OEM-Launcher-Media-and-Wireless-ADB-v6/README.md) Â· [APK](OEM-Launcher-Media-and-Wireless-ADB-v6/APPLLP7-Media-Wireless-ADB-v6.apk) | Verified first-position OEM shortcut, launcher cover-art cap and existing watch-face guards |
 | **Hide the persistent Glance clock notifications** without removing its overlay permission | [Hide overlay warning and snooze ongoing notification](Hide-Glance-Notifications/README.md) | Rooted per-channel importance=None fix; optional one-year foreground-service snooze |
 | **Show 10 app icons per page, remove the giant clock/date, and retain four favorites** | [App drawer: 10 icons, no clock (current v1.7)](App-Drawer-10-Icons-No-Clock/README.md) | Verified Vector module; current v1.7 [source and release notes](App-Drawer-10-Icons-v1.7-Current/README.md) |
-| **Make top notification banners fit the circular screen** (without changing scaling or tilt) | [Round-screen heads-up notifications v0.1](Round-Screen-HeadsUp-Notifications/README.md) · [Signed APK](Round-Screen-HeadsUp-Notifications/APPLLP-Round-HeadsUp-v0.1.apk) | Tested on 466 × 466 APPLLP 7 Pro; scoped only to Heads-up notifications app; reversible |
+| **Make top notification banners fit the circular screen** (without changing scaling or tilt) | [Round-screen heads-up notifications v0.1](Round-Screen-HeadsUp-Notifications/README.md) Â· [Signed APK](Round-Screen-HeadsUp-Notifications/APPLLP-Round-HeadsUp-v0.1.apk) | Tested on 466 Ã— 466 APPLLP 7 Pro; scoped only to Heads-up notifications app; reversible |
 | **Make notification cards more compact** | [Smaller notification cards](Smaller-Notification-Cards/README.md) | v2 verified; denser v3 experimental |
-| **Dismiss the green charging animation with a tap** | [Charging-screen tap-to-dismiss v0.1](Charging-Screen-Tap-to-Dismiss/README.md) · [Signed APK](Charging-Screen-Tap-to-Dismiss/APPLLP-ChargeTap-v0.1.apk) | Tested with ADB touch on the watch; charging continues; instant rollback |
-| **Open native Recents by holding the watch face** instead of changing faces | [Home long-press opens Recents v0.2](Home-LongPress-Opens-Recents/README.md) · [Signed APK](Home-LongPress-Opens-Recents/APPLLP-Home-LongPress-Recents-v0.2.apk) | Tested after reboot; toggle instantly restores original face picker; launcher-only Vector module |
+| **Dismiss the green charging animation with a tap** | [Charging-screen tap-to-dismiss v0.1](Charging-Screen-Tap-to-Dismiss/README.md) Â· [Signed APK](Charging-Screen-Tap-to-Dismiss/APPLLP-ChargeTap-v0.1.apk) | Tested with ADB touch on the watch; charging continues; instant rollback |
+| **Open native Recents by holding the watch face** instead of changing faces | [Home long-press opens Recents v0.2](Home-LongPress-Opens-Recents/README.md) Â· [Signed APK](Home-LongPress-Opens-Recents/APPLLP-Home-LongPress-Recents-v0.2.apk) | Tested after reboot; toggle instantly restores original face picker; launcher-only Vector module |
 | **Rotate the watch interface 25 degrees clockwise with video-friendly tilt zoom** | [System-wide Tilt + All Apps coordinate fix](System-Wide-Tilt-and-AllApps-Touch-Fix/README.md) | User-approved 25-degree Tilt tile v0.2, tilt-only 100% zoom; long/square-aspect diagonal cutoff remains an accepted limitation |
 | **Make apps bigger in square-screen mode** on the round display | [Larger square-screen apps](Make-Square-Apps-Larger/README.md) | Verified Vector module |
 | **Show Fahrenheit in OEM weather and on watch faces** | [Standalone historical fix](Fahrenheit-on-Weather-and-Watchfaces/README.md) | Launcher-scoped Fahrenheit behavior is also retained by the current v6 module |
@@ -127,14 +127,14 @@ Android 15 on this watch uses a **version 4 \`init_boot\`** image with a ramdisk
 
 ### Option A: Magisk app file picker
 
-If Magisk's **Install → Select and Patch a File** opens a normal file manager:
+If Magisk's **Install â†’ Select and Patch a File** opens a normal file manager:
 
 1. \`adb push .\init_boot_a.bin /sdcard/Download/init_boot_a.img\`
 2. In Magisk, select the file from Downloads and let Magisk patch it.
 3. Pull the generated \`magisk_patched*.img\` file back to the PC.
 4. Verify its size, boot image header, and SHA-256. Do not flash an unverifiable output.
 
-### Option B: Working ADB rootless patcher — avoids broken file picker
+### Option B: Working ADB rootless patcher â€” avoids broken file picker
 
 **This was the successful method on the tested APPLLP 7 Pro.**
 
@@ -214,7 +214,7 @@ With Magisk initialized:
 adb shell su -c id
 \`\`\`
 
-A successful result contains \`uid=0(root)\`. Allow **Shell** superuser access in Magisk if prompted. If that prompt was missed, grant **Shell** manually in Magisk → Superuser and retry. On the tested unit, **Root Checker** also reported root access properly installed.
+A successful result contains \`uid=0(root)\`. Allow **Shell** superuser access in Magisk if prompted. If that prompt was missed, grant **Shell** manually in Magisk â†’ Superuser and retry. On the tested unit, **Root Checker** also reported root access properly installed.
 
 After an initial reboot, scrcpy's rotated mirror briefly misaligned its mouse clicks; a later restart resolved that. This was not a rooting failure.
 
@@ -248,9 +248,9 @@ Related: [APPLLP 9 MAX root guide](https://github.com/Thrashmetaldinosaur/LOKMAT
 
 A reversible Magisk module for the rooted APPLLP 7 Pro is published in **[Light-Doze-Magisk-v1](Enable-Light-Doze-Mode/README.md)**, including the directly installable ZIP and its source scripts. On the tested Android 15/Slot A watch, the module successfully enabled **Light Doze ON / Deep Doze OFF** following a full reboot. A soft/framework-only reboot may reset the settings until the next full boot. The battery-life improvement has not yet been quantified.
 
-## Verified follow-up: YouTube + ReVanced auto fullscreen (11–12 November 2026)
+## Verified follow-up: YouTube + ReVanced auto fullscreen (11â€“12 November 2026)
 
-See **[YouTube-ReVanced-Auto-Fullscreen-v6.2](Auto-Fullscreen-YouTube-v6.2/README.md)** for the working Magisk `service.sh` approach, device measurements, and recovery notes. Regular YouTube and `app.revanced.android.youtube` were both confirmed working after reboot. It temporarily changes the logical viewport **466×466 → 466×426** *after foreground playback begins*, then returns to 466×466 on Home. It does **not** patch YouTube's APK or require Vector hooks. A static `normal + notround` system configuration was tested and **rolled back** because it did not independently solve fullscreen.
+See **[YouTube-ReVanced-Auto-Fullscreen-v6.2](Auto-Fullscreen-YouTube-v6.2/README.md)** for the working Magisk `service.sh` approach, device measurements, and recovery notes. Regular YouTube and `app.revanced.android.youtube` were both confirmed working after reboot. It temporarily changes the logical viewport **466Ã—466 â†’ 466Ã—426** *after foreground playback begins*, then returns to 466Ã—466 on Home. It does **not** patch YouTube's APK or require Vector hooks. A static `normal + notround` system configuration was tested and **rolled back** because it did not independently solve fullscreen.
 
 ## Verified follow-up: reversible OEM fitness debloat (10 November 2026)
 
@@ -269,18 +269,18 @@ On the tested device, an LSPosed interface/notification issue was resolved by sw
 
 See **[APPLLP 7 Pro project tracker](PROJECT-TRACKER.md)** for verified fixes, outstanding display/wake issues, and the requested Recents shortcut, longer lift-to-wake cooldown, aspect-ratio shortcut, and per-app aspect-ratio compatibility improvements.
 
-- [Pure Face / DigitalPureBlack watch face](Minimal-Black-Watch-Face/README.md) — installed and confirmed by the tester; installation helper included, user-supplied graphical assets not committed.
-- [Celsius-to-Fahrenheit display workaround](Old-Fahrenheit-Weather-Script/README.md) — **user confirmed working after a full reboot (13 Nov 2026)**; repeated-conversion edge cases remain under review.
-- Compact notification layout — [Compact Notifications](Smaller-Notification-Cards/README.md) v2 is **visually and hook-log verified**; the denser v3 built and installed but still needs post-reboot confirmation.
-- Unwanted persistent notifications — investigate selective removal without silencing essential indicators.
-- Full First Page v1 and v1.1 — clock/date removal and first-page expansion were both **unsuccessful on-device** despite successful APK installs; launcher remains unchanged. Investigate hook logs before retrying.
+- [S13MinimalWeather watch face](Minimal-Black-Watch-Face/README.md) â€” actual active face verified on the 7 Pro; complete ZIP and installation helper included.
+- [Celsius-to-Fahrenheit display workaround](Old-Fahrenheit-Weather-Script/README.md) â€” **user confirmed working after a full reboot (13 Nov 2026)**; repeated-conversion edge cases remain under review.
+- Compact notification layout â€” [Compact Notifications](Smaller-Notification-Cards/README.md) v2 is **visually and hook-log verified**; the denser v3 built and installed but still needs post-reboot confirmation.
+- Unwanted persistent notifications â€” investigate selective removal without silencing essential indicators.
+- Full First Page v1 and v1.1 â€” clock/date removal and first-page expansion were both **unsuccessful on-device** despite successful APK installs; launcher remains unchanged. Investigate hook logs before retrying.
 
-**Display warning:** On the observed configuration, a 154 DPI override prevented the separate YouTube/ReVanced fullscreen v6.2 Magisk service from starting; returning to 182 native DPI with `wm density reset` restored it. On 13 Nov the owner discovered ReVanced's own portrait-fullscreen setting and **disabled the redundant v6.2 module**. The built-in ReVanced setting works for their use case; this does not imply stock YouTube has the same setting. Preserve the native 466×466/182 DPI display during other interface work.
+**Display warning:** On the observed configuration, a 154 DPI override prevented the separate YouTube/ReVanced fullscreen v6.2 Magisk service from starting; returning to 182 native DPI with `wm density reset` restored it. On 13 Nov the owner discovered ReVanced's own portrait-fullscreen setting and **disabled the redundant v6.2 module**. The built-in ReVanced setting works for their use case; this does not imply stock YouTube has the same setting. Preserve the native 466Ã—466/182 DPI display during other interface work.
 
 
 ## Verified launcher customization (14 November 2026)
 
-[**All Apps Fix (current v1.7)**](App-Drawer-10-Icons-No-Clock/README.md) is one cumulative Vector module that removes the large clock/date from the OEM Style 5 app menu, keeps **10 regular icons per full page (5 × 2) and the four original bottom favorites**, preserves app sorting, and skips the unaddressable empty page at wraparound. User-confirmed on the APPLLP 7 Pro; logs verify both wrap directions. This is a separate launcher-scoped Vector module, not part of rooting. Don't install on other firmware builds without verification.
+[**All Apps Fix (current v1.7)**](App-Drawer-10-Icons-No-Clock/README.md) is one cumulative Vector module that removes the large clock/date from the OEM Style 5 app menu, keeps **10 regular icons per full page (5 Ã— 2) and the four original bottom favorites**, preserves app sorting, and skips the unaddressable empty page at wraparound. User-confirmed on the APPLLP 7 Pro; logs verify both wrap directions. This is a separate launcher-scoped Vector module, not part of rooting. Don't install on other firmware builds without verification.
 
 **Notification status (14 November 2026):** Notification vibration was disabled in the native settings for this tested configuration; Compact Notifications v2 was subsequently verified. Selective per-app notification silencing is being evaluated separately.
 
@@ -290,4 +290,5 @@ See **[APPLLP 7 Pro project tracker](PROJECT-TRACKER.md)** for verified fixes, o
 
 ## Verified fix: Glance Auto Beta v1.1 (17 November 2026)
 
-[**Glance Auto Beta v1.1 — source, build instructions and recovery**](Wrist-Raise-Clock-Auto-v1.1/README.md) is a rooted Android 15 app for the APPLLP 7 Pro that displays a large glance clock on verified wrist-raise wakes, dismisses to the underlying app on tap, sleeps after 8.5 seconds without a tap, and automatically rearms. Power-button wakes bypass the clock. Optional boot startup was **user-confirmed after one initial power-button screen-off**; subsequent wrist-wake cycles kept working. The code does not replace Magisk, the separate original Stage 1 beta, or the existing cooldown module. Other firmware builds and long-term battery impact have not been established. The [GitHub Actions build workflow](.github/workflows/build-glance-auto.yml) can produce a debug APK; signing keys differ between builds, so do not assume that APK can upgrade an existing locally signed installation.
+[**Glance Auto Beta v1.1 â€” source, build instructions and recovery**](Wrist-Raise-Clock-Auto-v1.1/README.md) is a rooted Android 15 app for the APPLLP 7 Pro that displays a large glance clock on verified wrist-raise wakes, dismisses to the underlying app on tap, sleeps after 8.5 seconds without a tap, and automatically rearms. Power-button wakes bypass the clock. Optional boot startup was **user-confirmed after one initial power-button screen-off**; subsequent wrist-wake cycles kept working. The code does not replace Magisk, the separate original Stage 1 beta, or the existing cooldown module. Other firmware builds and long-term battery impact have not been established. The [GitHub Actions build workflow](.github/workflows/build-glance-auto.yml) can produce a debug APK; signing keys differ between builds, so do not assume that APK can upgrade an existing locally signed installation.
+
