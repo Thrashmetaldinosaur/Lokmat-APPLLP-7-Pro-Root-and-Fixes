@@ -124,3 +124,5 @@
 - **Preserved:** original separate Stage 1 (`com.appllp7.glancebeta`), Magisk authorization and wake cooldown. No OEM wrist-wake or screen-timeout modifications from the Glance app.
 - **Limitations:** battery impact over days, OTAs, and other watches untested. Do not replace the working signed APK without a recovery copy. Future work: optional hands-free first-arm on boot, only after preserving the current working behavior.
 
+
+| RoundCascade circular keyboard | HeliBoard 4.2 custom QWERTY + functional layout tested on 7 Pro Dec 17, 2026; symbols/number layouts not yet customized. [Files and rollback](RoundCascade-Circular-Keyboard/README.md) |

@@ -292,3 +292,5 @@ See **[APPLLP 7 Pro project tracker](PROJECT-TRACKER.md)** for verified fixes, o
 
 [**Glance Auto Beta v1.1 â€” source, build instructions and recovery**](Wrist-Raise-Clock-Auto-v1.1/README.md) is a rooted Android 15 app for the APPLLP 7 Pro that displays a large glance clock on verified wrist-raise wakes, dismisses to the underlying app on tap, sleeps after 8.5 seconds without a tap, and automatically rearms. Power-button wakes bypass the clock. Optional boot startup was **user-confirmed after one initial power-button screen-off**; subsequent wrist-wake cycles kept working. The code does not replace Magisk, the separate original Stage 1 beta, or the existing cooldown module. Other firmware builds and long-term battery impact have not been established. The [GitHub Actions build workflow](.github/workflows/build-glance-auto.yml) can produce a debug APK; signing keys differ between builds, so do not assume that APK can upgrade an existing locally signed installation.
 
+
+- [RoundCascade circular HeliBoard keyboard](RoundCascade-Circular-Keyboard/README.md) — tapered 466×466 QWERTY and bottom row, tested on APPLLP 7 Pro (Dec 17, 2026).
