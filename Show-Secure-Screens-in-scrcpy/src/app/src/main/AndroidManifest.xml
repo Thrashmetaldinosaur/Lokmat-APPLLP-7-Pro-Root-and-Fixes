@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.appllp5.noflagsecure" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32" />
+  <application android:label="APPLLP5 No FLAG_SECURE v1.0" android:allowBackup="false" android:hasCode="true">
+    <meta-data android:name="xposedmodule" android:value="true" />
+    <meta-data android:name="xposeddescription" android:value="Lets scrcpy and screenshots capture screens that set FLAG_SECURE. Scope ONLY to System Framework (android). DRM video may stay black." />
+    <meta-data android:name="xposedminversion" android:value="93" />
+    <meta-data android:name="xposedscope" android:resource="@array/scope" />
+  </application>
+</manifest>

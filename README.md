@@ -20,6 +20,7 @@
 | **Disable unwanted factory fitness/health apps** | [Disable seven stock fitness apps](Disable-Stock-Fitness-Apps/README.md) | Verified, reversible; removes fitness functions |
 | **Enable Light Doze but leave Deep Doze off** | [Light Doze mode](Enable-Light-Doze-Mode/README.md) | Verified after full reboot; battery savings not quantified |
 | **Install a minimal black digital watch face** | [Minimal black watch face guide](Minimal-Black-Watch-Face/README.md) | Installation confirmed; watch-face assets are **not** hosted here |
+| **Mirror sign-in and other "secure" screens in scrcpy** instead of a black screen | [No FLAG_SECURE v1.0](Show-Secure-Screens-in-scrcpy/README.md) · [Signed APK](Show-Secure-Screens-in-scrcpy/APPLLP5-No-Flag-Secure-v1.0.apk) | Verified on the 5 Pro (Audible sign-in captured); **untested on the 7 Pro**; System Framework-only Vector module, reversible |
 
 ### Older versions and alternative approaches
 
