@@ -9,6 +9,8 @@ adb shell getprop ro.build.display.id
 adb shell getprop ro.boot.slot_suffix
 ```
 
+**Updating a rooted watch from V1.0?** Follow [Update to V1.2 and keep root](Update-to-V1.2-Keeping-Root/README.md) first.
+
 ## What the OTA changed for these fixes
 
 - **The OEM launcher (`MtkLauncher3QuickStep`) was replaced.** It has a redesigned swipe-down panel (music tile, vertical sliders, calendar card, tiles laid out from the bottom up) and every resource id was renumbered.

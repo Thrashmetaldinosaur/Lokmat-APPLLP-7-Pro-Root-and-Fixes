@@ -9,6 +9,8 @@ The fixes are split by firmware, because the V1.2 OTA broke several V1.0 modules
 | `LOKMAT_APPLLP_7_PRO_C30_EN_V1.2_20261201` (OTA, December 2026) | **[Firmware-V1.2-20261201](Firmware-V1.2-20261201/README.md)**: current fixes, checked on V1.2 |
 | `LOKMAT_APPLLP_7_PRO_C30_EN_V1.0_20260921` (factory) | [Firmware-V1.0-20260921](Firmware-V1.0-20260921/README.md): the original fixes and older versions |
 
+To update a rooted V1.0 watch to V1.2 without losing root, see [Update to V1.2 and keep root](Firmware-V1.2-20261201/Update-to-V1.2-Keeping-Root/README.md).
+
 Don't install the V1.0 copies of the launcher, app drawer, notification card or Light Doze fixes on V1.2. They load but do nothing there.
 
 **Root the exact supported firmware first if a fix requires Magisk.** The [tested root guide](#rooting-guide-for-the-tested-firmware) is below.
