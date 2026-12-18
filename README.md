@@ -1,36 +1,15 @@
 ﻿# LOKMAT APPLLP 7 Pro â€” Root guide and practical fixes
 
-## Find a fix
+## Pick your firmware
 
-**Pick what you want the watch to do.** These are separate fixes; you do not need to install everything. Read each guide's model requirements and rollback instructions first.
+The fixes are split by firmware, because the V1.2 OTA broke several V1.0 modules. Check yours with `adb shell getprop ro.build.display.id`.
 
-| What you want to change | Guide / download | Status |
-| --- | --- | --- |
-| **Raise your wrist to see a large clock**; tap to dismiss; automatically rearm, optionally after reboot | [Automatic wrist-raise clock v1.2.3 (current)](Wrist-Raise-Clock-Auto-v1.2.3/README.md) Â· [APK](Wrist-Raise-Clock-Auto-v1.2.3/Glance-Auto-v1.2.3.apk) | No media controls; gesture clock/brightness/boot behavior preserved |
-| **Stop Home crashing during VLC playback and add Wireless ADB to the watch swipe-down panel** | [OEM Launcher + Wireless ADB v6](OEM-Launcher-Media-and-Wireless-ADB-v6/README.md) Â· [APK](OEM-Launcher-Media-and-Wireless-ADB-v6/APPLLP7-Media-Wireless-ADB-v6.apk) | Verified first-position OEM shortcut, launcher cover-art cap and existing watch-face guards |
-| **Hide the persistent Glance clock notifications** without removing its overlay permission | [Hide overlay warning and snooze ongoing notification](Hide-Glance-Notifications/README.md) | Rooted per-channel importance=None fix; optional one-year foreground-service snooze |
-| **Show 10 app icons per page, remove the giant clock/date, and retain four favorites** | [App drawer: 10 icons, no clock (current v1.7)](App-Drawer-10-Icons-No-Clock/README.md) | Verified Vector module; current v1.7 [source and release notes](App-Drawer-10-Icons-v1.7-Current/README.md) |
-| **Make top notification banners fit the circular screen** (without changing scaling or tilt) | [Round-screen heads-up notifications v0.1](Round-Screen-HeadsUp-Notifications/README.md) Â· [Signed APK](Round-Screen-HeadsUp-Notifications/APPLLP-Round-HeadsUp-v0.1.apk) | Tested on 466 Ã— 466 APPLLP 7 Pro; scoped only to Heads-up notifications app; reversible |
-| **Make notification cards more compact** | [Smaller notification cards](Smaller-Notification-Cards/README.md) | v2 verified; denser v3 experimental |
-| **Dismiss the green charging animation with a tap** | [Charging-screen tap-to-dismiss v0.1](Charging-Screen-Tap-to-Dismiss/README.md) Â· [Signed APK](Charging-Screen-Tap-to-Dismiss/APPLLP-ChargeTap-v0.1.apk) | Tested with ADB touch on the watch; charging continues; instant rollback |
-| **Open native Recents by holding the watch face** instead of changing faces | [Home long-press opens Recents v0.2](Home-LongPress-Opens-Recents/README.md) Â· [Signed APK](Home-LongPress-Opens-Recents/APPLLP-Home-LongPress-Recents-v0.2.apk) | Tested after reboot; toggle instantly restores original face picker; launcher-only Vector module |
-| **Rotate the watch interface 25 degrees clockwise with video-friendly tilt zoom** | [System-wide Tilt + All Apps coordinate fix](System-Wide-Tilt-and-AllApps-Touch-Fix/README.md) | User-approved 25-degree Tilt tile v0.2, tilt-only 100% zoom; long/square-aspect diagonal cutoff remains an accepted limitation |
-| **Make apps bigger in square-screen mode** on the round display | [Larger square-screen apps](Make-Square-Apps-Larger/README.md) | Verified Vector module |
-| **Show Fahrenheit in OEM weather and on watch faces** | [Standalone historical fix](Fahrenheit-on-Weather-and-Watchfaces/README.md) | Launcher-scoped Fahrenheit behavior is also retained by the current v6 module |
-| **Disable unwanted factory fitness/health apps** | [Disable seven stock fitness apps](Disable-Stock-Fitness-Apps/README.md) | Verified, reversible; removes fitness functions |
-| **Enable Light Doze but leave Deep Doze off** | [Light Doze mode](Enable-Light-Doze-Mode/README.md) | Verified after full reboot; battery savings not quantified |
-| **Install a minimal black digital watch face** | [Minimal black watch face guide](Minimal-Black-Watch-Face/README.md) | Installation confirmed; watch-face assets are **not** hosted here |
-| **Mirror sign-in and other "secure" screens in scrcpy** instead of a black screen | [No FLAG_SECURE v1.0](Show-Secure-Screens-in-scrcpy/README.md) · [Signed APK](Show-Secure-Screens-in-scrcpy/APPLLP5-No-Flag-Secure-v1.0.apk) | Verified on the 5 Pro (Audible sign-in captured); **untested on the 7 Pro**; System Framework-only Vector module, reversible |
-
-### Older versions and alternative approaches
-
-| Older option | Why it is here |
+| Firmware | Fixes |
 | --- | --- |
-| [Automatic wrist-raise clock v1.1](Wrist-Raise-Clock-Auto-v1.1/README.md) | Historical first release; current clock is v1.2.3 |
-| [Automatic wrist-raise clock v1.2.2](Wrist-Raise-Clock-Auto-v1.2.2/README.md) | Historical media guard release; v1.2.3 supersedes it |
-| [10-icon app drawer v1.6](App-Drawer-10-Icons-v1.6-Previous/README.md) | Previous working version; superseded by v1.7. **Do not install as a second module.** |
-| [Previous Fahrenheit weather polling script](Old-Fahrenheit-Weather-Script/README.md) | Historical workaround with double-conversion risks; use the current Fahrenheit fix above instead |
-| [YouTube/ReVanced automatic fullscreen v6.2](Auto-Fullscreen-YouTube-v6.2/README.md) | Previously verified Magisk approach; later disabled as redundant when ReVanced's own fullscreen setting worked |
+| `LOKMAT_APPLLP_7_PRO_C30_EN_V1.2_20261201` (OTA, December 2026) | **[Firmware-V1.2-20261201](Firmware-V1.2-20261201/README.md)**: current fixes, checked on V1.2 |
+| `LOKMAT_APPLLP_7_PRO_C30_EN_V1.0_20260921` (factory) | [Firmware-V1.0-20260921](Firmware-V1.0-20260921/README.md): the original fixes and older versions |
+
+Don't install the V1.0 copies of the launcher, app drawer, notification card or Light Doze fixes on V1.2. They load but do nothing there.
 
 **Root the exact supported firmware first if a fix requires Magisk.** The [tested root guide](#rooting-guide-for-the-tested-firmware) is below.
 
@@ -58,7 +37,7 @@ This is a **short root guide**, not a full firmware-backup procedure. You do **n
 | Stock SHA-256 | \`b4bbf7fab5d7ddfa8d821d79718457b386786c836059b7784f4e10e1e7110d3c\` |
 | Tested patched SHA-256 | \`19764da82435c42930211e518c4b2953279ca4de87e8853e0bad70448658526f\` |
 
-**Do not treat these hashes as universal**: they identify the particular tested firmware and Magisk output. If your build or stock image differs, stop and investigate rather than bypassing checks. **The inactive slot B was observed to contain zeroed boot-chain images**; never switch this tested watch to B as part of rooting.
+**Do not treat these hashes as universal**: they identify the particular tested firmware and Magisk output. If your build or stock image differs, stop and investigate rather than bypassing checks. **The inactive slot B was observed to contain zeroed boot-chain images**; never switch this tested watch to B as part of rooting. (After the official V1.2 OTA the watch legitimately runs from slot B; see [Firmware-V1.2-20261201](Firmware-V1.2-20261201/README.md).)
 
 ## Requirements
 
@@ -141,7 +120,7 @@ If Magisk's **Install â†’ Select and Patch a File** opens a normal file man
 
 On its Android 15 firmware, Magisk's file-pick request was repeatedly redirected into an audio-only/photo picker even when a separate file manager was installed. Instead, we used the **official installed Magisk 31.1 APK's bundled \`boot_patch.sh\` and matching ARM64 binaries** in \`/data/local/tmp\`. Root was **not required to patch**; no partition was written during this step.
 
-Install official Magisk v31.1 on the still-locked watch, authorize ADB, download the adjacent [\`rootless_magisk_patch.py\`](rootless_magisk_patch.py) script, and run (from a folder containing the stock image):
+Install official Magisk v31.1 on the still-locked watch, authorize ADB, download the adjacent [\`rootless_magisk_patch.py\`](Firmware-V1.0-20260921/rootless_magisk_patch.py) script, and run (from a folder containing the stock image):
 
 \`\`\`powershell
 py -3 .\rootless_magisk_patch.py --stock ".\init_boot_a.bin" --adb "C:\path\to\platform-tools\adb.exe"
@@ -247,15 +226,15 @@ Related: [APPLLP 9 MAX root guide](https://github.com/Thrashmetaldinosaur/LOKMAT
 
 ## Verified follow-up: persistent Light Doze (10 November 2026)
 
-A reversible Magisk module for the rooted APPLLP 7 Pro is published in **[Light-Doze-Magisk-v1](Enable-Light-Doze-Mode/README.md)**, including the directly installable ZIP and its source scripts. On the tested Android 15/Slot A watch, the module successfully enabled **Light Doze ON / Deep Doze OFF** following a full reboot. A soft/framework-only reboot may reset the settings until the next full boot. The battery-life improvement has not yet been quantified.
+A reversible Magisk module for the rooted APPLLP 7 Pro is published in **[Light-Doze-Magisk-v1](Firmware-V1.0-20260921/Enable-Light-Doze-Mode/README.md)**, including the directly installable ZIP and its source scripts. On the tested Android 15/Slot A watch, the module successfully enabled **Light Doze ON / Deep Doze OFF** following a full reboot. A soft/framework-only reboot may reset the settings until the next full boot. The battery-life improvement has not yet been quantified.
 
 ## Verified follow-up: YouTube + ReVanced auto fullscreen (11â€“12 November 2026)
 
-See **[YouTube-ReVanced-Auto-Fullscreen-v6.2](Auto-Fullscreen-YouTube-v6.2/README.md)** for the working Magisk `service.sh` approach, device measurements, and recovery notes. Regular YouTube and `app.revanced.android.youtube` were both confirmed working after reboot. It temporarily changes the logical viewport **466Ã—466 â†’ 466Ã—426** *after foreground playback begins*, then returns to 466Ã—466 on Home. It does **not** patch YouTube's APK or require Vector hooks. A static `normal + notround` system configuration was tested and **rolled back** because it did not independently solve fullscreen.
+See **[YouTube-ReVanced-Auto-Fullscreen-v6.2](Firmware-V1.0-20260921/Auto-Fullscreen-YouTube-v6.2/README.md)** for the working Magisk `service.sh` approach, device measurements, and recovery notes. Regular YouTube and `app.revanced.android.youtube` were both confirmed working after reboot. It temporarily changes the logical viewport **466Ã—466 â†’ 466Ã—426** *after foreground playback begins*, then returns to 466Ã—466 on Home. It does **not** patch YouTube's APK or require Vector hooks. A static `normal + notround` system configuration was tested and **rolled back** because it did not independently solve fullscreen.
 
 ## Verified follow-up: reversible OEM fitness debloat (10 November 2026)
 
-See **[Fitness-Debloat](Disable-Stock-Fitness-Apps/README.md)** for the seven OEM health/fitness packages disabled for Android user 0 on the tested watch and the commands to restore them. Battery savings have not yet been quantified. The launcher and core connectivity services were preserved.
+See **[Fitness-Debloat](Firmware-V1.0-20260921/Disable-Stock-Fitness-Apps/README.md)** for the seven OEM health/fitness packages disabled for Android user 0 on the tested watch and the commands to restore them. Battery savings have not yet been quantified. The launcher and core connectivity services were preserved.
 
 ## Off-state charging
 
@@ -270,9 +249,9 @@ On the tested device, an LSPosed interface/notification issue was resolved by sw
 
 See **[APPLLP 7 Pro project tracker](PROJECT-TRACKER.md)** for verified fixes, outstanding display/wake issues, and the requested Recents shortcut, longer lift-to-wake cooldown, aspect-ratio shortcut, and per-app aspect-ratio compatibility improvements.
 
-- [S13MinimalWeather watch face](Minimal-Black-Watch-Face/README.md) â€” actual active face verified on the 7 Pro; complete ZIP and installation helper included.
-- [Celsius-to-Fahrenheit display workaround](Old-Fahrenheit-Weather-Script/README.md) â€” **user confirmed working after a full reboot (13 Nov 2026)**; repeated-conversion edge cases remain under review.
-- Compact notification layout â€” [Compact Notifications](Smaller-Notification-Cards/README.md) v2 is **visually and hook-log verified**; the denser v3 built and installed but still needs post-reboot confirmation.
+- [S13MinimalWeather watch face](Firmware-V1.0-20260921/Minimal-Black-Watch-Face/README.md) â€” actual active face verified on the 7 Pro; complete ZIP and installation helper included.
+- [Celsius-to-Fahrenheit display workaround](Firmware-V1.0-20260921/Old-Fahrenheit-Weather-Script/README.md) â€” **user confirmed working after a full reboot (13 Nov 2026)**; repeated-conversion edge cases remain under review.
+- Compact notification layout â€” [Compact Notifications](Firmware-V1.0-20260921/Smaller-Notification-Cards/README.md) v2 is **visually and hook-log verified**; the denser v3 built and installed but still needs post-reboot confirmation.
 - Unwanted persistent notifications â€” investigate selective removal without silencing essential indicators.
 - Full First Page v1 and v1.1 â€” clock/date removal and first-page expansion were both **unsuccessful on-device** despite successful APK installs; launcher remains unchanged. Investigate hook logs before retrying.
 
@@ -281,19 +260,19 @@ See **[APPLLP 7 Pro project tracker](PROJECT-TRACKER.md)** for verified fixes, o
 
 ## Verified launcher customization (14 November 2026)
 
-[**All Apps Fix (current v1.7)**](App-Drawer-10-Icons-No-Clock/README.md) is one cumulative Vector module that removes the large clock/date from the OEM Style 5 app menu, keeps **10 regular icons per full page (5 Ã— 2) and the four original bottom favorites**, preserves app sorting, and skips the unaddressable empty page at wraparound. User-confirmed on the APPLLP 7 Pro; logs verify both wrap directions. This is a separate launcher-scoped Vector module, not part of rooting. Don't install on other firmware builds without verification.
+[**All Apps Fix (current v1.7)**](Firmware-V1.0-20260921/App-Drawer-10-Icons-No-Clock/README.md) is one cumulative Vector module that removes the large clock/date from the OEM Style 5 app menu, keeps **10 regular icons per full page (5 Ã— 2) and the four original bottom favorites**, preserves app sorting, and skips the unaddressable empty page at wraparound. User-confirmed on the APPLLP 7 Pro; logs verify both wrap directions. This is a separate launcher-scoped Vector module, not part of rooting. Don't install on other firmware builds without verification.
 
 **Notification status (14 November 2026):** Notification vibration was disabled in the native settings for this tested configuration; Compact Notifications v2 was subsequently verified. Selective per-app notification silencing is being evaluated separately.
 
 ## Verified display fix: Square Scale (17 November 2026)
 
-[**Square Scale**](Make-Square-Apps-Larger/README.md) is a Vector module (System Framework scope) that makes the built in square app mode bigger. The menu's square preset writes a fixed 0.72 scale to `watch_small_screen_scale_h/_v`; the module rewrites that value to 0.85 as it is saved (adjustable with `persist.sys.square_scale`, 0.5 to 1.0). This fixes unresizeable, portrait locked apps such as Unity games that ignore `wm size`. User confirmed working after a reboot.
+[**Square Scale**](Firmware-V1.0-20260921/Make-Square-Apps-Larger/README.md) is a Vector module (System Framework scope) that makes the built in square app mode bigger. The menu's square preset writes a fixed 0.72 scale to `watch_small_screen_scale_h/_v`; the module rewrites that value to 0.85 as it is saved (adjustable with `persist.sys.square_scale`, 0.5 to 1.0). This fixes unresizeable, portrait locked apps such as Unity games that ignore `wm size`. User confirmed working after a reboot.
 
 ## Verified fix: Glance Auto Beta v1.1 (17 November 2026)
 
-[**Glance Auto Beta v1.1 â€” source, build instructions and recovery**](Wrist-Raise-Clock-Auto-v1.1/README.md) is a rooted Android 15 app for the APPLLP 7 Pro that displays a large glance clock on verified wrist-raise wakes, dismisses to the underlying app on tap, sleeps after 8.5 seconds without a tap, and automatically rearms. Power-button wakes bypass the clock. Optional boot startup was **user-confirmed after one initial power-button screen-off**; subsequent wrist-wake cycles kept working. The code does not replace Magisk, the separate original Stage 1 beta, or the existing cooldown module. Other firmware builds and long-term battery impact have not been established. The [GitHub Actions build workflow](.github/workflows/build-glance-auto.yml) can produce a debug APK; signing keys differ between builds, so do not assume that APK can upgrade an existing locally signed installation.
+[**Glance Auto Beta v1.1 â€” source, build instructions and recovery**](Firmware-V1.0-20260921/Wrist-Raise-Clock-Auto-v1.1/README.md) is a rooted Android 15 app for the APPLLP 7 Pro that displays a large glance clock on verified wrist-raise wakes, dismisses to the underlying app on tap, sleeps after 8.5 seconds without a tap, and automatically rearms. Power-button wakes bypass the clock. Optional boot startup was **user-confirmed after one initial power-button screen-off**; subsequent wrist-wake cycles kept working. The code does not replace Magisk, the separate original Stage 1 beta, or the existing cooldown module. Other firmware builds and long-term battery impact have not been established. The [GitHub Actions build workflow](.github/workflows/build-glance-auto.yml) can produce a debug APK; signing keys differ between builds, so do not assume that APK can upgrade an existing locally signed installation.
 
 
-- [RoundCascade circular HeliBoard keyboard](RoundCascade-Circular-Keyboard/README.md) — tapered 466×466 QWERTY and bottom row, tested on APPLLP 7 Pro (Dec 17, 2026).
+- [RoundCascade circular HeliBoard keyboard](Firmware-V1.0-20260921/RoundCascade-Circular-Keyboard/README.md) — tapered 466×466 QWERTY and bottom row, tested on APPLLP 7 Pro (Dec 17, 2026).
 
-- [File Manager Plus default document picker](File-Manager-Plus-Default-Picker/README.md) — setup instructions for the 7 Pro (documented from the 5 Pro test).
+- [File Manager Plus default document picker](Firmware-V1.0-20260921/File-Manager-Plus-Default-Picker/README.md) — setup instructions for the 7 Pro (documented from the 5 Pro test).

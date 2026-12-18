@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:label="APPLLP7 Full First Page + Favorites v1.9" android:allowBackup="false" android:hasCode="true">
+    <meta-data android:name="xposedmodule" android:value="true" />
+    <meta-data android:name="xposeddescription" android:value="Style 5: remove duplicate clock and fill first page with full app grid. Scope ONLY to com.android.launcher3." />
+    <meta-data android:name="xposedminversion" android:value="93" />
+  </application>
+</manifest>

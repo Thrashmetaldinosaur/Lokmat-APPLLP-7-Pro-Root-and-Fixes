@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.appllp7.homerecents" android:versionCode="2" android:versionName="0.2">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32"/>
+    <application android:label="APPLLP Home Long Press Recents" android:allowBackup="false">
+        <meta-data android:name="xposedmodule" android:value="true"/>
+        <meta-data android:name="xposeddescription" android:value="Redirects only watch-face long press to the native Recents UI."/>
+        <meta-data android:name="xposedminversion" android:value="82"/>
+    </application>
+</manifest>

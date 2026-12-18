@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.appllp7.fullfirstpage'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.appllp7.fullfirstpage'
+        minSdk 26
+        targetSdk 32
+        versionCode 11
+        versionName '1.9.1-unified-favorites-v1.2'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes { release { minifyEnabled false } }
+}
+dependencies { compileOnly project(':stubs') }

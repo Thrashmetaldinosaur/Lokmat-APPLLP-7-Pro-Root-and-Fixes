@@ -2,11 +2,19 @@
 
 **Updated 22 November 2026 (current status and remaining priorities).** Reference device: `WP_C30_VP69_OLED`, Android 15, build `LOKMAT_APPLLP_7_PRO_C30_EN_V1.0_20260921`, Magisk 31.1, unlocked slot A. Historical entries below are retained as an audit trail; earlier "Next tasks" entries are **superseded** by this current-status section.
 
+## V1.2 OTA - 18 December 2026
+
+- The watch took the official OTA to `LOKMAT_APPLLP_7_PRO_C30_EN_V1.2_20261201` and now runs from **slot B**. Magisk 31.1 root and Vector kept working.
+- The OTA replaced the OEM launcher (new swipe-down panel, renumbered resources). Modules with a V1.0-only firmware guard stopped working: the launcher/Fahrenheit/Wireless ADB module, the app drawer, and compact notifications. Light Doze stopped because it only allowed slot A.
+- Restored for V1.2 and published in [Firmware-V1.2-20261201](Firmware-V1.2-20261201/README.md): launcher v6.2, app drawer v1.9.1, compact notifications v3.4, Light Doze v1.1, and the watch-face month fix.
+- Repository reorganized: the original fixes moved to [Firmware-V1.0-20260921](Firmware-V1.0-20260921/README.md).
+- Known on V1.2: the Emby live module's optional "open Android notifications from the bottom edge" hook fails to register, because V1.2 changed `GlobalWindowManager.onGestureTrigger`. That option is off by default, and the rest of the module loads.
+
 ## Current snapshot â€” 22 November 2026
 
-**Newly completed:** [Glance Auto v1.2.2](Wrist-Raise-Clock-Auto-v1.2.2/README.md) is the current working wrist-raise clock. User verified 20% brightness prearming without a bright initial flash, power-button bypass, automatic 8.5-second display and sleep, media-guard behavior, and repeated screen cycles. Its exact installed APK and sanitized source were published. The exploratory Vector direct wake-gesture bridge was not installed or published; preserve the stable root/logcat implementation.
+**Newly completed:** [Glance Auto v1.2.2](Firmware-V1.0-20260921/Wrist-Raise-Clock-Auto-v1.2.2/README.md) is the current working wrist-raise clock. User verified 20% brightness prearming without a bright initial flash, power-button bypass, automatic 8.5-second display and sleep, media-guard behavior, and repeated screen cycles. Its exact installed APK and sanitized source were published. The exploratory Vector direct wake-gesture bridge was not installed or published; preserve the stable root/logcat implementation.
 
-**Notification cleanup:** [Hide Glance notifications](Hide-Glance-Notifications/README.md) was verified user-working. Android System overlay-warning channel was retained with importance **None (0)** instead of disabled/deleted, because the channel otherwise reappeared. The separate Glance foreground-service card was snoozed for **365 days**; it can reappear on a service restart or when snooze expires. Neither fix changes the overlay permission or service. The notification task described below as "FIRST" is therefore complete **for Glance Auto**; suppress other notifications only on explicit evidence.
+**Notification cleanup:** [Hide Glance notifications](Firmware-V1.0-20260921/Hide-Glance-Notifications/README.md) was verified user-working. Android System overlay-warning channel was retained with importance **None (0)** instead of disabled/deleted, because the channel otherwise reappeared. The separate Glance foreground-service card was snoozed for **365 days**; it can reappear on a service restart or when snooze expires. Neither fix changes the overlay permission or service. The notification task described below as "FIRST" is therefore complete **for Glance Auto**; suppress other notifications only on explicit evidence.
 
 **Already working/preserve:** current app drawer/favorites v1.7; compact notification cards **v2** (v3 still experimental); Right-swipe *App Menu* setting; Light Doze ON / Deep Doze OFF; Vector/LSPosed; native brightness/DPI 182; Fahrenheit watchface/weather; Hark weather accuracy; native ReVanced fullscreen; disabled stock fitness apps; Pure Face watch face; rooted Magisk. Wake Cooldown Beta v3.1 is part of the working setupâ€”do not replace/retest without a concrete regression.
 
@@ -33,17 +41,17 @@
 
 | Feature | Result and caveat |
 | --- | --- |
-| 10-icon app drawer without the oversized clock (v1.7) | **Verified cumulative module, 14 Nov 2026:** removes clock/date; retains 10-icon 5 Ã— 2 pages, four favorites, and custom ordering; corrects early regular-app indexing and skips the blank wraparound page. Vector logs: `-1 â†’ 9` / `10 â†’ 0`, 97 app entries. **v1.7 replaces v1.6 inside one module**, not a separate add-on. [Canonical All Apps Fix](App-Drawer-10-Icons-No-Clock/README.md) |
+| 10-icon app drawer without the oversized clock (v1.7) | **Verified cumulative module, 14 Nov 2026:** removes clock/date; retains 10-icon 5 Ã— 2 pages, four favorites, and custom ordering; corrects early regular-app indexing and skips the blank wraparound page. Vector logs: `-1 â†’ 9` / `10 â†’ 0`, 97 app entries. **v1.7 replaces v1.6 inside one module**, not a separate add-on. [Canonical All Apps Fix](Firmware-V1.0-20260921/App-Drawer-10-Icons-No-Clock/README.md) |
 | Root and recovery | Magisk 31.1 installed and verified. Stock backup retained. See [root README](README.md) |
-| Light Doze without Deep Doze | Light ON, Deep OFF after full restart; see [module](Enable-Light-Doze-Mode/README.md). Battery improvement not quantified |
-| Disable preinstalled fitness and health apps | Seven OEM packages disabled reversibly; see [guide](Disable-Stock-Fitness-Apps/README.md) |
-| Earlier YouTube/ReVanced fullscreen workaround (disabled) | **ReVanced built-in portrait fullscreen setting discovered and verified sufficient by user (13 Nov)**; separate Magisk v6.2 service **disabled by user as redundant**. v6.2 had previously worked at native 182 DPI; 154 DPI override was incompatible with its startup guard. [Historical v6.2 guide](Auto-Fullscreen-YouTube-v6.2/README.md). Do not automatically re-enable it or Vector YouTube hooks |
+| Light Doze without Deep Doze | Light ON, Deep OFF after full restart; see [module](Firmware-V1.0-20260921/Enable-Light-Doze-Mode/README.md). Battery improvement not quantified |
+| Disable preinstalled fitness and health apps | Seven OEM packages disabled reversibly; see [guide](Firmware-V1.0-20260921/Disable-Stock-Fitness-Apps/README.md) |
+| Earlier YouTube/ReVanced fullscreen workaround (disabled) | **ReVanced built-in portrait fullscreen setting discovered and verified sufficient by user (13 Nov)**; separate Magisk v6.2 service **disabled by user as redundant**. v6.2 had previously worked at native 182 DPI; 154 DPI override was incompatible with its startup guard. [Historical v6.2 guide](Firmware-V1.0-20260921/Auto-Fullscreen-YouTube-v6.2/README.md). Do not automatically re-enable it or Vector YouTube hooks |
 | Round/watch display | Physical/logical baseline 466Ã—466, 182 native DPI. Global square-first experiment was removed |
 | Right-swipe panel | OEM launcher setting changed from fitness to App Menu |
 | App grid | `settings get system app_list_style` = **5**, Phone-style paged grid, preferred |
 | Custom app sorting | 94 entries reordered, original database backup preserved; SQLite integrity and order verified after restart |
-| S13MinimalWeather watch face | Actual active face recovered and visually verified. [Download and installation](Minimal-Black-Watch-Face/README.md) |
-| Native Fahrenheit + watchface v2 | **User-confirmed working 14 Nov 2026:** native `step_user_metric=0` enables Fahrenheit throughout OEM weather; a launcher-scoped Vector hook supplies converted temperature to watch faces in memory. Successful reboot and hook-log verification. Future weather refresh and OTA compatibility not yet proven. [Verified v2 source and guide](Fahrenheit-on-Weather-and-Watchfaces/README.md). Old `wxf.sh` was a historical workaround, not the new fix |
+| S13MinimalWeather watch face | Actual active face recovered and visually verified. [Download and installation](Firmware-V1.0-20260921/Minimal-Black-Watch-Face/README.md) |
+| Native Fahrenheit + watchface v2 | **User-confirmed working 14 Nov 2026:** native `step_user_metric=0` enables Fahrenheit throughout OEM weather; a launcher-scoped Vector hook supplies converted temperature to watch faces in memory. Successful reboot and hook-log verification. Future weather refresh and OTA compatibility not yet proven. [Verified v2 source and guide](Firmware-V1.0-20260921/Fahrenheit-on-Weather-and-Watchfaces/README.md). Old `wxf.sh` was a historical workaround, not the new fix |
 
 ## Notification vibration â€” user-reported working (14 November 2026)
 
@@ -120,11 +128,11 @@
 
 ## Verified Glance Auto Beta v1.1 â€” 17 November 2026
 
-- **User-confirmed working after reboot:** `com.appllp7.glanceauto` v1.1, with opt-in REBOOT START, continuously rearming glance clock, wrist-gesture wake, tap dismissal, 8.5-second no-tap sleep, and power-button bypass. The tester reports **one initial power-button close after reboot**, then continuous operation. [Source and installation guide](Wrist-Raise-Clock-Auto-v1.1/README.md).
+- **User-confirmed working after reboot:** `com.appllp7.glanceauto` v1.1, with opt-in REBOOT START, continuously rearming glance clock, wrist-gesture wake, tap dismissal, 8.5-second no-tap sleep, and power-button bypass. The tester reports **one initial power-button close after reboot**, then continuous operation. [Source and installation guide](Firmware-V1.0-20260921/Wrist-Raise-Clock-Auto-v1.1/README.md).
 - **Preserved:** original separate Stage 1 (`com.appllp7.glancebeta`), Magisk authorization and wake cooldown. No OEM wrist-wake or screen-timeout modifications from the Glance app.
 - **Limitations:** battery impact over days, OTAs, and other watches untested. Do not replace the working signed APK without a recovery copy. Future work: optional hands-free first-arm on boot, only after preserving the current working behavior.
 
 
-| RoundCascade circular keyboard | HeliBoard 4.2 custom QWERTY + functional layout tested on 7 Pro Dec 17, 2026; symbols/number layouts not yet customized. [Files and rollback](RoundCascade-Circular-Keyboard/README.md) |
+| RoundCascade circular keyboard | HeliBoard 4.2 custom QWERTY + functional layout tested on 7 Pro Dec 17, 2026; symbols/number layouts not yet customized. [Files and rollback](Firmware-V1.0-20260921/RoundCascade-Circular-Keyboard/README.md) |
 
-| File Manager Plus document picker | Instructions published based on APPLLP 5 Pro OPEN_DOCUMENT test; 7 Pro behavior still unverified. [Guide](File-Manager-Plus-Default-Picker/README.md) |
+| File Manager Plus document picker | Instructions published based on APPLLP 5 Pro OPEN_DOCUMENT test; 7 Pro behavior still unverified. [Guide](Firmware-V1.0-20260921/File-Manager-Plus-Default-Picker/README.md) |
