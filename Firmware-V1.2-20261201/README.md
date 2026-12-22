@@ -21,12 +21,20 @@ adb shell getprop ro.boot.slot_suffix
 
 The root guide in the main [README](../README.md) was written for V1.0 on slot A. Its "never switch to slot B" warning applied to that firmware, where slot B was empty. After the V1.2 OTA, slot B is the active, complete slot. **Do not switch slots manually.**
 
+## New on V1.2 (22 December 2026)
+
+| What it does | Folder |
+| --- | --- |
+| App drawer folders, a fix for notifications that close to the watch face instead of opening the app, and a Stay on charging tile. Replaces the v1.9.1 drawer module. | [App-Drawer-Folders-StayOn-NotificationTap-v2.2](App-Drawer-Folders-StayOn-NotificationTap-v2.2/README.md) |
+| Shows the incoming call screen when the watch only rings and vibrates | [Incoming-Call-Screen-Fix](Incoming-Call-Screen-Fix/README.md) |
+| Which T-Mobile Visual Voicemail version works, tested with a Mint SIM | [T-Mobile-Visual-Voicemail](T-Mobile-Visual-Voicemail/README.md) |
+
 ## Updated for V1.2
 
 | What it does | Folder | What changed for V1.2 |
 | --- | --- | --- |
 | Fahrenheit on watch faces, Wireless ADB tile in the swipe-down panel, VLC cover-art crash guard, watch-face null guard, panel tile order | [OEM-Launcher-Weather-QuickSettings-v6.2](OEM-Launcher-Weather-QuickSettings-v6.2/README.md) | Accepts V1.2. Adds a second Fahrenheit hook that V1.2's face needs. Puts Wireless ADB in the top-right tile and lets you pin the bottom tiles. |
-| App drawer: 10 icons per page, no clock, favorites row and fifth favorite | [App-Drawer-10-Icons-No-Clock-v1.9.1](App-Drawer-10-Icons-No-Clock-v1.9.1/README.md) | Accepts V1.2. Same behavior as v1.9. |
+| App drawer: 10 icons per page, no clock, favorites row and fifth favorite | [App-Drawer-10-Icons-No-Clock-v1.9.1](App-Drawer-10-Icons-No-Clock-v1.9.1/README.md) | Accepts V1.2. Same behavior as v1.9. Newer version: v2.2 above. |
 | Smaller notification cards | [Smaller-Notification-Cards-v3.4](Smaller-Notification-Cards-v3.4/README.md) | Accepts V1.2, finds the card's views by name instead of V1.0's fixed ids, and hooks the card holder directly. |
 | Light Doze after every boot | [Enable-Light-Doze-Mode](Enable-Light-Doze-Mode/README.md) | v1.1 runs on slot A or slot B. |
 | Minimal black watch face | [Minimal-Black-Watch-Face](Minimal-Black-Watch-Face/README.md) | `month.xml` no longer shifts the month (V1.2 already counts months correctly). |

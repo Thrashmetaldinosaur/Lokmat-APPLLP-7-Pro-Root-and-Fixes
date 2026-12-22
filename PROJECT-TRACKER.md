@@ -136,3 +136,5 @@
 | RoundCascade circular keyboard | HeliBoard 4.2 custom QWERTY + functional layout tested on 7 Pro Dec 17, 2026; symbols/number layouts not yet customized. [Files and rollback](Firmware-V1.0-20260921/RoundCascade-Circular-Keyboard/README.md) |
 
 | File Manager Plus document picker | Instructions published based on APPLLP 5 Pro OPEN_DOCUMENT test; 7 Pro behavior still unverified. [Guide](Firmware-V1.0-20260921/File-Manager-Plus-Default-Picker/README.md) |
+
+| V1.2 fixes, 22 December 2026 | Drawer folders, notification View details fix and Stay on charging tile (v2.2), incoming call screen setting, T-Mobile Visual Voicemail version notes. [Files and notes](Firmware-V1.2-20261201/README.md) |

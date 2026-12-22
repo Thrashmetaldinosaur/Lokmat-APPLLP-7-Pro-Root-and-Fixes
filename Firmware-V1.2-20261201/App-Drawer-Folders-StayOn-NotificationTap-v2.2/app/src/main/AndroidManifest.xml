@@ -1,0 +1,40 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+  <queries>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+    <package android:name="com.android.launcher3" />
+  </queries>
+  <application android:label="APPLLP7 First Page + Favorites + Folders v2.0" android:icon="@drawable/ic_folders" android:allowBackup="false" android:hasCode="true">
+    <meta-data android:name="xposedmodule" android:value="true" />
+    <meta-data android:name="xposeddescription" android:value="Style 5: full first page app grid, Quick Center favorites and app drawer folders. Scope ONLY to com.android.launcher3." />
+    <meta-data android:name="xposedminversion" android:value="93" />
+    <activity android:name=".FolderSettingsActivity" android:label="Folders" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar" android:windowSoftInputMode="stateHidden|adjustPan" android:excludeFromRecents="true">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity>
+    <activity android:name=".FolderActivity" android:exported="false" android:launchMode="singleTask" android:taskAffinity="com.appllp7.folderpopup" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    <activity-alias android:name=".Folder1" android:targetActivity=".FolderActivity" android:enabled="false" android:exported="true" android:label="Folder 1">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Folder2" android:targetActivity=".FolderActivity" android:enabled="false" android:exported="true" android:label="Folder 2">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Folder3" android:targetActivity=".FolderActivity" android:enabled="false" android:exported="true" android:label="Folder 3">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Folder4" android:targetActivity=".FolderActivity" android:enabled="false" android:exported="true" android:label="Folder 4">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Folder5" android:targetActivity=".FolderActivity" android:enabled="false" android:exported="true" android:label="Folder 5">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Folder6" android:targetActivity=".FolderActivity" android:enabled="false" android:exported="true" android:label="Folder 6">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Folder7" android:targetActivity=".FolderActivity" android:enabled="false" android:exported="true" android:label="Folder 7">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Folder8" android:targetActivity=".FolderActivity" android:enabled="false" android:exported="true" android:label="Folder 8">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity-alias>
+  </application>
+</manifest>
