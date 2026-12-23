@@ -7,6 +7,7 @@ The fixes are split by firmware, because the V1.2 OTA broke several V1.0 modules
 | Firmware | Fixes |
 | --- | --- |
 | `LOKMAT_APPLLP_7_PRO_C30_EN_V1.2_20261201` (OTA, December 2026) | **[Firmware-V1.2-20261201](Firmware-V1.2-20261201/README.md)**: current fixes, checked on V1.2 |
+| `DM200_C30_EN_C_V1.0_20261212` (unbranded firmware for the same board) | [Firmware-DM200-V1.0-20261212](Firmware-DM200-V1.0-20261212/README.md): three rebuilt modules, plus the V1.2 fixes that work unchanged |
 | `LOKMAT_APPLLP_7_PRO_C30_EN_V1.0_20260921` (factory) | [Firmware-V1.0-20260921](Firmware-V1.0-20260921/README.md): the original fixes and older versions |
 
 To update a rooted V1.0 watch to V1.2 without losing root, see [Update to V1.2 and keep root](Firmware-V1.2-20261201/Update-to-V1.2-Keeping-Root/README.md).

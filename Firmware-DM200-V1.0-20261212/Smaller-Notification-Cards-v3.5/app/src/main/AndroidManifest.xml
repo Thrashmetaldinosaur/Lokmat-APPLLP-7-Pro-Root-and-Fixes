@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:label="APPLLP7 Compact Notifications v3" android:allowBackup="false" android:hasCode="true">
+    <meta-data android:name="xposedmodule" android:value="true" />
+    <meta-data android:name="xposeddescription" android:value="Compact native notification cards. Scope ONLY to com.android.launcher3. Exact APPLLP 7 Pro build." />
+    <meta-data android:name="xposedminversion" android:value="93" />
+  </application>
+</manifest>
