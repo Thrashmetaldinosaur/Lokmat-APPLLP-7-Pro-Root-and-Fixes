@@ -12,7 +12,7 @@ Check your firmware first: `adb shell getprop ro.build.display.id`
 | Fahrenheit on watch faces, Wireless ADB tile, tile order | [OEM-Launcher-Weather-QuickSettings-v6.3](OEM-Launcher-Weather-QuickSettings-v6.3/README.md) |
 | Smaller notification cards | [Smaller-Notification-Cards-v3.5](Smaller-Notification-Cards-v3.5/README.md) |
 
-The V1.2 versions of these three check the firmware name and do nothing on DM200. The drawer, folders, tiles and Fahrenheit were tested on the watch. The smaller notification cards load, but have not been checked by hand yet.
+The V1.2 versions of these three check the firmware name and do nothing on DM200. All three were tested on the watch.
 
 ## Same files as V1.2
 
@@ -27,7 +27,7 @@ The V1.2 versions of these three check the firmware name and do nothing on DM200
 | Incoming call screen | [Incoming-Call-Screen-Fix](../Firmware-V1.2-20261201/Incoming-Call-Screen-Fix/README.md) | Same setting is 0 by default; set to 1, no test call made |
 | Turn off DuraSpeed | [Turn-Off-DuraSpeed](../Firmware-V1.2-20261201/Turn-Off-DuraSpeed/README.md) | Tested, engine reports off |
 | RoundCascade circular keyboard | [RoundCascade-Circular-Keyboard](../Firmware-V1.2-20261201/RoundCascade-Circular-Keyboard/README.md) | HeliBoard is the default keyboard; layout not checked by hand |
-| Tap to dismiss the charging screen | [Charging-Screen-Tap-to-Dismiss](../Firmware-V1.2-20261201/Charging-Screen-Tap-to-Dismiss/README.md) | Module loads; not tested by hand |
+| Tap to dismiss the charging screen | [Charging-Screen-Tap-to-Dismiss](../Firmware-V1.2-20261201/Charging-Screen-Tap-to-Dismiss/README.md) | Tested by hand, a tap dismisses it |
 | Round heads-up notifications | [Round-Screen-HeadsUp-Notifications](../Firmware-V1.2-20261201/Round-Screen-HeadsUp-Notifications/README.md) | Seen working on the watch |
 | Raise your wrist to see a large clock | [Wrist-Raise-Clock-Auto-v1.2.3](../Firmware-V1.2-20261201/Wrist-Raise-Clock-Auto-v1.2.3/README.md) | Tested with real wrist raises, off the charger |
 
