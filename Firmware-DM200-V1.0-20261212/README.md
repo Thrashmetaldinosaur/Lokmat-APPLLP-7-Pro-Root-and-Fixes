@@ -28,8 +28,8 @@ The V1.2 versions of these three check the firmware name and do nothing on DM200
 | Turn off DuraSpeed | [Turn-Off-DuraSpeed](../Firmware-V1.2-20261201/Turn-Off-DuraSpeed/README.md) | Tested, engine reports off |
 | RoundCascade circular keyboard | [RoundCascade-Circular-Keyboard](../Firmware-V1.2-20261201/RoundCascade-Circular-Keyboard/README.md) | HeliBoard is the default keyboard; layout not checked by hand |
 | Tap to dismiss the charging screen | [Charging-Screen-Tap-to-Dismiss](../Firmware-V1.2-20261201/Charging-Screen-Tap-to-Dismiss/README.md) | Module loads; not tested by hand |
-| Round heads-up notifications | [Round-Screen-HeadsUp-Notifications](../Firmware-V1.2-20261201/Round-Screen-HeadsUp-Notifications/README.md) | Module is on; not tested by hand |
-| Raise your wrist to see a large clock | [Wrist-Raise-Clock-Auto-v1.2.3](../Firmware-V1.2-20261201/Wrist-Raise-Clock-Auto-v1.2.3/README.md) | Installed; not tested by hand |
+| Round heads-up notifications | [Round-Screen-HeadsUp-Notifications](../Firmware-V1.2-20261201/Round-Screen-HeadsUp-Notifications/README.md) | Seen working on the watch |
+| Raise your wrist to see a large clock | [Wrist-Raise-Clock-Auto-v1.2.3](../Firmware-V1.2-20261201/Wrist-Raise-Clock-Auto-v1.2.3/README.md) | Tested with real wrist raises, off the charger |
 
 ## DM200 notes
 
@@ -37,3 +37,5 @@ The V1.2 versions of these three check the firmware name and do nothing on DM200
 - Don't disable the update app `com.wiite.update` with `pm disable-user`. It is always running and crashes in a loop. `adb shell pm uninstall -k --user 0 com.wiite.update` works, and `adb shell cmd package install-existing com.wiite.update` brings it back.
 - `heads_up_notifications_enabled` is 0 and DuraSpeed is on by default, as on V1.2, so the V1.2 fixes for both apply.
 - After changing apps or modules with `adb`, wait about 15 seconds before restarting, or Android may not have saved the change.
+- The 10-second lift-to-wake cooldown app (Wake Cooldown Beta v3.1, not published here yet) works together with the wrist-raise clock. Its installer refuses anything but V1.0, so it was installed by hand.
+- These stock apps can be removed with `adb shell pm uninstall --user 0 <package>`: App Freeze (`com.wiite.freezeapp`), Face Unlock (`com.wiite.faceunlocklauncher`), Themes (`com.wiite.wiitetheme`), Calendar (`com.wiite.mycalender`) and Messages (`com.android.mms`). Install another calendar and make another app the default for texts first. The launcher and Settings still work without them, and `adb shell cmd package install-existing <package>` brings one back.
