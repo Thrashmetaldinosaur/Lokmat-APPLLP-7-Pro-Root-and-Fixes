@@ -45,7 +45,7 @@ On V1.2, 23 December 2026:
 
 - The status changed from `true` to `false` right away, without a restart.
 - It was still `false` after a restart.
-- **Not confirmed yet:** a full 5 minutes with the screen off, started after the switch, with no apps closed. DuraSpeed's code skips the cleanup when it is off.
+- With it off, the screen stayed off for 5 and a half minutes and the log shows no apps force stopped. WhatsApp kept running. This was one full screen-off, not a long-term test.
 
 ## Undo
 
