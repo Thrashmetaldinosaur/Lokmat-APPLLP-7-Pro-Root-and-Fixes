@@ -21,12 +21,13 @@ adb shell getprop ro.boot.slot_suffix
 
 The root guide in the main [README](../README.md) was written for V1.0 on slot A. Its "never switch to slot B" warning applied to that firmware, where slot B was empty. After the V1.2 OTA, slot B is the active, complete slot. **Do not switch slots manually.**
 
-## New on V1.2 (22 December 2026)
+## New on V1.2 (22 and 23 December 2026)
 
 | What it does | Folder |
 | --- | --- |
 | App drawer folders, a Close all apps button that force stops apps and clears their caches, a fix for notifications that close to the watch face instead of opening the app, and a Stay on charging tile. Replaces the v1.9.1 and [v2.2](App-Drawer-Folders-StayOn-NotificationTap-v2.2/README.md) drawer modules. | [App-Drawer-Folders-CloseAll-StayOn-NotificationTap-v2.3.3](App-Drawer-Folders-CloseAll-StayOn-NotificationTap-v2.3.3/README.md) |
 | Shows the incoming call screen when the watch only rings and vibrates | [Incoming-Call-Screen-Fix](Incoming-Call-Screen-Fix/README.md) |
+| Turns off DuraSpeed, the built-in cleaner that very likely force stops WhatsApp and other background apps | [Turn-Off-DuraSpeed](Turn-Off-DuraSpeed/README.md) |
 | Which T-Mobile Visual Voicemail version works, tested with a Mint SIM | [T-Mobile-Visual-Voicemail](T-Mobile-Visual-Voicemail/README.md) |
 
 ## Updated for V1.2
