@@ -28,6 +28,7 @@ The root guide in the main [README](../README.md) was written for V1.0 on slot A
 | App drawer folders, a Close all apps button that force stops apps and clears their caches, a fix for notifications that close to the watch face instead of opening the app, and a Stay on charging tile. Replaces the v1.9.1 and [v2.2](App-Drawer-Folders-StayOn-NotificationTap-v2.2/README.md) drawer modules. | [App-Drawer-Folders-CloseAll-StayOn-NotificationTap-v2.3.3](App-Drawer-Folders-CloseAll-StayOn-NotificationTap-v2.3.3/README.md) |
 | Shows the incoming call screen when the watch only rings and vibrates | [Incoming-Call-Screen-Fix](Incoming-Call-Screen-Fix/README.md) |
 | Turns off DuraSpeed, the built-in cleaner that very likely force stops WhatsApp and other background apps | [Turn-Off-DuraSpeed](Turn-Off-DuraSpeed/README.md) |
+| Runs the apps you pick at a lower DPI so more fits on the screen, and makes Mureka's player controls fit | [App-DPI-Lower-DPI-Per-App-v1.6](App-DPI-Lower-DPI-Per-App-v1.6/README.md) |
 | Which T-Mobile Visual Voicemail version works, tested with a Mint SIM | [T-Mobile-Visual-Voicemail](T-Mobile-Visual-Voicemail/README.md) |
 
 ## Updated for V1.2

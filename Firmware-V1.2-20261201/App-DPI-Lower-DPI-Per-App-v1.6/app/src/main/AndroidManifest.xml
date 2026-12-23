@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <queries>
+    <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+  </queries>
+  <application android:label="App DPI" android:icon="@drawable/ic_dpi" android:allowBackup="false">
+    <meta-data android:name="xposedmodule" android:value="true" />
+    <meta-data android:name="xposeddescription" android:value="Gives chosen apps a lower DPI. Scope: only the apps you pick in App DPI." />
+    <meta-data android:name="xposedminversion" android:value="93" />
+    <activity android:name=".MainActivity" android:label="App DPI" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity>
+  </application>
+</manifest>
