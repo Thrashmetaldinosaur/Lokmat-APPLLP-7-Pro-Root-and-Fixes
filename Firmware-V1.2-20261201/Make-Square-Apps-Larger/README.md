@@ -1,5 +1,7 @@
 # Make apps larger in the watch's square-screen mode
 
+> **Replaced on Dec 27, 2026** by [Square and rectangle modes that work in every app](../Square-and-Rectangle-Modes/README.md), which also fixes rectangle and the apps that ignored the tile. Kept here for reference.
+
 Vector (LSPosed) module for the Lokmat APPLLP 7 Pro that makes the built in square app mode bigger.
 
 ## The problem

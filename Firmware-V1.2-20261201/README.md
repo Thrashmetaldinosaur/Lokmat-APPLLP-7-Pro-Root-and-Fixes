@@ -30,6 +30,7 @@ The root guide in the main [README](../README.md) was written for V1.0 on slot A
 | Turns off DuraSpeed, the built-in cleaner that very likely force stops WhatsApp and other background apps | [Turn-Off-DuraSpeed](Turn-Off-DuraSpeed/README.md) |
 | Runs the apps you pick at a lower DPI so more fits on the screen, and makes Mureka's player controls fit | [App-DPI-Lower-DPI-Per-App-v1.6](App-DPI-Lower-DPI-Per-App-v1.6/README.md) |
 | Which T-Mobile Visual Voicemail version works, tested with a Mint SIM | [T-Mobile-Visual-Voicemail](T-Mobile-Visual-Voicemail/README.md) |
+| Every app follows the square and rectangle modes, including Chrome, Settings and recents, and both shapes fit the round screen (27 December 2026). Replaces Square Scale. | [Square-and-Rectangle-Modes](Square-and-Rectangle-Modes/README.md) |
 
 ## Updated for V1.2
 
@@ -48,7 +49,7 @@ The root guide in the main [README](../README.md) was written for V1.0 on slot A
 | Raise your wrist to see a large clock | [Wrist-Raise-Clock-Auto-v1.2.3](Wrist-Raise-Clock-Auto-v1.2.3/README.md) | Service running after the OTA |
 | Hide the Glance overlay notifications | [Hide-Glance-Notifications](Hide-Glance-Notifications/README.md) | Channel settings survived |
 | Tilt tile, global tilt and All Apps touch fix | [System-Wide-Tilt-and-AllApps-Touch-Fix](System-Wide-Tilt-and-AllApps-Touch-Fix/README.md) | Hooks load; Tilt tile shows in the new panel |
-| Bigger square-screen apps | [Make-Square-Apps-Larger](Make-Square-Apps-Larger/README.md) | Hook loads |
+| Bigger square-screen apps | [Make-Square-Apps-Larger](Make-Square-Apps-Larger/README.md) | Hook loads. Replaced by Square-and-Rectangle-Modes above. |
 | Disable the stock fitness apps | [Disable-Stock-Fitness-Apps](Disable-Stock-Fitness-Apps/README.md) | Still disabled |
 | RoundCascade circular keyboard | [RoundCascade-Circular-Keyboard](RoundCascade-Circular-Keyboard/README.md) | HeliBoard still default |
 | Round heads-up notifications | [Round-Screen-HeadsUp-Notifications](Round-Screen-HeadsUp-Notifications/README.md) | Targets a third-party app the OTA didn't touch; not re-tested by hand |
@@ -57,7 +58,7 @@ The root guide in the main [README](../README.md) was written for V1.0 on slot A
 
 ## Installing on V1.2
 
-- Vector modules: `adb install -r --no-incremental <apk>`, keep the scope at `com.android.launcher3` only, then reboot. All APKs here are signed with the same key as the earlier releases, so they update in place.
+- Vector modules: `adb install -r --no-incremental <apk>`, keep the scope at `com.android.launcher3` only unless the module's page says otherwise, then reboot. All APKs here are signed with the same key as the earlier releases, so they update in place.
 - After any OTA, the Wireless ADB listener is off again. Re-enable it over USB with `adb tcpip 5555`.
 
 Personal device logs, serial numbers and firmware images are not published.
