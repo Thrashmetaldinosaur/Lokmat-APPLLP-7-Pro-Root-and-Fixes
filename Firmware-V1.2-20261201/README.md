@@ -30,7 +30,7 @@ The root guide in the main [README](../README.md) was written for V1.0 on slot A
 | Turns off DuraSpeed, the built-in cleaner that very likely force stops WhatsApp and other background apps | [Turn-Off-DuraSpeed](Turn-Off-DuraSpeed/README.md) |
 | Runs the apps you pick at a lower DPI so more fits on the screen, and makes Mureka's player controls fit | [App-DPI-Lower-DPI-Per-App-v1.6](App-DPI-Lower-DPI-Per-App-v1.6/README.md) |
 | Which T-Mobile Visual Voicemail version works, tested with a Mint SIM | [T-Mobile-Visual-Voicemail](T-Mobile-Visual-Voicemail/README.md) |
-| Every app follows the square and rectangle modes, including Chrome, Settings and recents, and both shapes fit the round screen (27 December 2026). Replaces Square Scale. | [Square-and-Rectangle-Modes](Square-and-Rectangle-Modes/README.md) |
+| Every app follows the square and rectangle modes, including Chrome, Settings and recents, and both shapes fit the round screen, and YouTube's bottom icons respond to taps (27 December 2026, v1.6 on 30 December). Replaces Square Scale. | [Square-and-Rectangle-Modes](Square-and-Rectangle-Modes/README.md) |
 
 ## Updated for V1.2
 

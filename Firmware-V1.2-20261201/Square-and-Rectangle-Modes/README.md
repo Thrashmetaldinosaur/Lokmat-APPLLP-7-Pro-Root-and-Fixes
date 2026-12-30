@@ -1,20 +1,22 @@
 # Square and rectangle modes that work in every app
 
-One Vector (LSPosed) module for both the APPLLP 5 Pro and the APPLLP 7 Pro: `com.appllp5.screenmodes`, **APPLLP Screen Modes v1.5**. It replaces [Square Scale](../Make-Square-Apps-Larger/README.md).
+One Vector (LSPosed) module for both the APPLLP 5 Pro and the APPLLP 7 Pro: `com.appllp5.screenmodes`, **APPLLP Screen Modes v1.6**. It replaces [Square Scale](../Make-Square-Apps-Larger/README.md).
 
-APK SHA-256: `944edbab3a1d5e803e9827378fa3e37e5f0da6717614a63f84288aa0e124714a`
+APK SHA-256: `f17ecd14809c7a40eaf18068454d6af543615c9bf0fdca952cd2a1dc0711cecb`
 
 ## What was wrong
 
-The Aspect ratio tile in the swipe-down panel cycles through off, square and rectangle. Two things didn't work well:
+The Aspect ratio tile in the swipe-down panel cycles through off, square and rectangle. Three things didn't work well:
 
 - **Some apps ignored it.** The firmware has a built-in list of apps that never shrink. It matches any package with `com.android` in its name, so Chrome was on it, along with Settings, Clock and most of the watch's own apps. Chrome ignored square completely. In rectangle it got the taller screen but wasn't shrunk to fit it.
 - **Parts were cut off.** The corners of both shapes, and the buttons in them, ended up outside the round glass.
+- **YouTube's bottom icons ignored taps** in both modes. YouTube ReVanced's did too.
 
 ## What the module does
 
 - **Every app follows the tile**, including Chrome, Settings and the watch's own apps.
 - **Recents follows it too.** The cards and the two buttons under them shrink together.
+- **Taps land where they should** in apps that use a tap's real screen position, such as YouTube (new in v1.6).
 - **Sizes that fit the round screen:**
 
 | Mode | Stock | Module |
@@ -29,19 +31,21 @@ The Aspect ratio tile in the swipe-down panel cycles through off, square and rec
 
 - **Quick settings and notifications look smaller when opened over an app in rectangle.** That is stock behavior. Rectangle switches the whole display to 1.5 times its height (480x720 on the 5 Pro, 466x699 on the 7 Pro), so everything drawn over the app shrinks as well. Versions 1.3 and 1.4 switched the display back while a panel was open, but the visible jump was worse, so it was removed.
 - Apps made for a short round screen, such as Calculator and Files, sit in the top part of the rectangle with empty space below. They look better in square.
+- **The touch correction only works in apps in the module's scope.** Newly installed apps have to be added: tick them in Vector, or run `scope-all-apps.sh` again.
 
 ## Install
 
 ```
-adb install -r --no-incremental APPLLP5-Screen-Modes-v1.5.apk
-adb shell su -c "/data/adb/lspd/cli scope set com.appllp5.screenmodes android/0 system/0 com.android.launcher3/0"
+adb install -r --no-incremental APPLLP5-Screen-Modes-v1.6.apk
+adb push scope-all-apps.sh /data/local/tmp/
+adb shell su -c "sh /data/local/tmp/scope-all-apps.sh"
 adb shell su -c "/data/adb/lspd/cli modules enable com.appllp5.screenmodes"
 adb shell su -c "/data/adb/lspd/cli modules disable com.zvi.squarescale"
 adb shell su -c "setprop persist.sys.square_scale 0.74"
 adb reboot
 ```
 
-The scope needs **System Framework** (both `android` and `system`) and the **launcher** (`com.android.launcher3`). Skip the Square Scale line if you never installed it. The `setprop` line matters if you did, because the module reads the same property and would keep your old size.
+The scope needs **System Framework** (both `android` and `system`), the **launcher** (`com.android.launcher3`), and each app whose taps should be corrected. [scope-all-apps.sh](scope-all-apps.sh) adds all of these, with every app that has an icon. It replaces the module's current scope. Skip the Square Scale line if you never installed it. The `setprop` line matters if you did, because the module reads the same property and would keep your old size.
 
 After the reboot, tap the Aspect ratio tile to pick a mode. If one is already on, cycle through to it again so the new size is saved.
 
@@ -56,14 +60,16 @@ Range 0.5 to 1.0. Applies the next time you pick that mode from the tile.
 
 ## Testing
 
+- **7 Pro, v1.6** (Dec 30, 2026): YouTube 21.45.82 bottom icons in square and rectangle, YouTube ReVanced bottom icons, Play Store and Settings taps, scrolling, and typing in Chrome with HeliBoard, all with taps sent by command. Not tested: pinch to zoom, pop-up menus, or a reboot since installing v1.6.
 - **7 Pro** (build LOKMAT_APPLLP_7_PRO_C30_EN_V1.2_20261201, Dec 27, 2026): Chrome, Settings and recents in both modes, and the real tile through square, rectangle and off. v1.5 was loaded by restarting the launcher; the system part has been through a reboot only as v1.4, which has the same code there. Not tested on the V1.0 or DM200 firmware.
 - **5 Pro** (build LOKMAT_APPLLP_5_PRO_EN_20261017): earlier versions of the same module were tested in more apps. See the [5 Pro repo](https://github.com/Thrashmetaldinosaur/Lokmat-APPLLP-5-Pro-Root-Tweaks-and-Fixes/tree/main/Square-and-Rectangle-Modes).
 
 ## How it works
 
-- In `system_server` it hooks the settings provider and replaces the tile's fixed 0.72 and 0.86 as they are saved to `watch_small_screen_scale_h` and `_v`. `adb shell settings put` doesn't go through that path, so it can't be used to test this part.
+- In `system_server` it hooks the settings provider and replaces the tile's fixed 0.72 and 0.86 as they are saved to `watch_small_screen_scale_h` and `_v`. `adb shell settings put` goes through the same path, so writing 0.72 or 0.86 by hand is replaced too.
 - Also in `system_server`, it replaces the answer of `Configuration.isSpecialApp()`, the firmware's list, with a short list of things that should stay full size.
 - In the launcher it shrinks the recents cards by the same scale. Recents is drawn in the home screen's own window, which has to stay full size.
+- In each app in the scope it corrects touches. The watch shrinks the app's window, and Android converts a touch's position inside the window (`getX()`) but leaves its raw position (`getRawX()`) in real screen pixels, while the app's own layout is still full size. YouTube's bottom bar appears to use the raw position. Each touch is rebuilt as it enters the window so both agree. When the modes are off they already agree and the touch is left alone.
 
 There is no background script and no polling.
 

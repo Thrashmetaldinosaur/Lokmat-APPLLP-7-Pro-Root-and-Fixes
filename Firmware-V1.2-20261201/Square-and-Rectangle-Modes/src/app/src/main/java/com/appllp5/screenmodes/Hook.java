@@ -14,8 +14,8 @@ import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
 /**
- * Fixes the APPLLP 5 Pro's and 7 Pro's square and rectangle screen modes. Runs in system_server, and in the launcher for recents
- * (see Recents).
+ * Fixes the APPLLP 5 Pro's and 7 Pro's square and rectangle screen modes. Runs in system_server, in the launcher for recents
+ * (see Recents), and in apps to correct touches (see Touch).
  *
  * 1. Sizes. The screen-type tile writes fixed scales: 0.72 for square and 0.86 for rectangle. Both are
  *    replaced as they are saved, so the size can be tuned with a system property.
@@ -44,13 +44,22 @@ public class Hook implements IXposedHookLoadPackage {
             done = true;
             try {
                 Recents.hook(lpparam.classLoader);
-                XposedBridge.log(TAG + ": v1.5 hooked recents");
+                XposedBridge.log(TAG + ": v1.6 hooked recents");
             } catch (Throwable t) {
                 XposedBridge.log(TAG + ": recents hook failed " + t);
             }
             return;
         }
-        if (!"android".equals(lpparam.packageName)) return;
+        if (!"android".equals(lpparam.packageName)) {
+            if (KEEP_FULL.contains(lpparam.packageName) || "system".equals(lpparam.packageName)) return;
+            done = true;
+            try {
+                Touch.hook();
+            } catch (Throwable t) {
+                XposedBridge.log(TAG + ": touch hook failed " + t);
+            }
+            return;
+        }
         done = true;
         try {
             XposedBridge.hookAllMethods(ContentProvider.class, "call", new XC_MethodHook() {
