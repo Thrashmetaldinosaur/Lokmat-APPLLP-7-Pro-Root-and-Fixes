@@ -23,7 +23,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  *    matches any package containing "com.android" or "com.wiite.", so Chrome and all the watch's own apps
  *    ignored the modes. In system_server the list is only used by the screen modes, so it is replaced here
  *    with KEEP_FULL: the home screen and app drawer (both the launcher), system panels and overlays, and
- *    the charging and ambient clock screens.
+ *    the charging, ambient clock and wrist-raise clock (Glance Auto) screens.
  */
 public class Hook implements IXposedHookLoadPackage {
     static final String TAG = "APPLLP5-ScreenModes";
@@ -33,7 +33,8 @@ public class Hook implements IXposedHookLoadPackage {
             "com.android.systemui",
             "com.wiite.servicecenter",
             "com.wiite.power",
-            "com.wiite.ambientclock.nosleep"));
+            "com.wiite.ambientclock.nosleep",
+            "com.appllp7.glanceauto"));
     private static final float STOCK_SQUARE = 0.72f, STOCK_RECT = 0.86f;
     private static boolean done;
 
@@ -44,7 +45,7 @@ public class Hook implements IXposedHookLoadPackage {
             done = true;
             try {
                 Recents.hook(lpparam.classLoader);
-                XposedBridge.log(TAG + ": v1.6 hooked recents");
+                XposedBridge.log(TAG + ": v1.7 hooked recents");
             } catch (Throwable t) {
                 XposedBridge.log(TAG + ": recents hook failed " + t);
             }
@@ -79,7 +80,7 @@ public class Hook implements IXposedHookLoadPackage {
                     param.setResult(pkg == null || KEEP_FULL.contains(pkg));
                 }
             });
-            XposedBridge.log(TAG + ": hooked scale settings and app list");
+            XposedBridge.log(TAG + ": v1.7 hooked scale settings and app list");
         } catch (Throwable t) {
             XposedBridge.log(TAG + ": hook failed " + t);
         }
