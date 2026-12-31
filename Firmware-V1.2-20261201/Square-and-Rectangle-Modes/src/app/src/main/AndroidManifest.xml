@@ -1,6 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.appllp5.screenmodes" android:versionCode="9" android:versionName="1.8">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.appllp5.screenmodes" android:versionCode="10" android:versionName="1.9">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32" />
-  <application android:label="APPLLP Screen Modes v1.7" android:allowBackup="false" android:hasCode="true">
+  <application android:label="APPLLP Screen Modes v1.9" android:allowBackup="false" android:hasCode="true">
     <meta-data android:name="xposedmodule" android:value="true" />
     <meta-data android:name="xposeddescription" android:value="Square and rectangle modes that fit the round APPLLP 5 Pro and 7 Pro screens, and work in every app and recents. Replaces Square Scale. Scope: System Framework, Launcher and YouTube." />
     <meta-data android:name="xposedminversion" android:value="93" />

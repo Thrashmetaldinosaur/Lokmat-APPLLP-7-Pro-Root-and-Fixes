@@ -45,7 +45,7 @@ public class Hook implements IXposedHookLoadPackage {
             done = true;
             try {
                 Recents.hook(lpparam.classLoader);
-                XposedBridge.log(TAG + ": v1.8 hooked recents");
+                XposedBridge.log(TAG + ": v1.9 hooked recents");
             } catch (Throwable t) {
                 XposedBridge.log(TAG + ": recents hook failed " + t);
             }
@@ -87,9 +87,15 @@ public class Hook implements IXposedHookLoadPackage {
                     param.setResult(pkg == null || KEEP_FULL.contains(pkg));
                 }
             });
-            XposedBridge.log(TAG + ": v1.7 hooked scale settings and app list");
+            XposedBridge.log(TAG + ": v1.9 hooked scale settings and app list");
         } catch (Throwable t) {
             XposedBridge.log(TAG + ": hook failed " + t);
+        }
+        try {
+            TiltKeyboard.hook(lpparam.classLoader);
+            XposedBridge.log(TAG + ": hooked touches beside the tilted keyboard");
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + ": tilted keyboard hook failed " + t);
         }
     }
 
