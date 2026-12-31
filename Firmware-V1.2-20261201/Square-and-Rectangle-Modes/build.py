@@ -4,7 +4,7 @@ SDK = os.path.join(os.environ['LOCALAPPDATA'], 'Android', 'Sdk')
 BT = os.path.join(SDK, 'build-tools', '35.0.0')
 JAR = os.path.join(SDK, 'platforms', 'android-35', 'android.jar')
 OUT = os.path.join(os.environ['TEMP'], 'sm5-build')
-APK = os.path.join(ROOT, 'APPLLP5-Screen-Modes-v1.7.apk')
+APK = os.path.join(ROOT, 'APPLLP5-Screen-Modes-v1.8.apk')
 KS = os.path.join(os.environ['USERPROFILE'], '.android', 'debug.keystore')
 
 def run(args):

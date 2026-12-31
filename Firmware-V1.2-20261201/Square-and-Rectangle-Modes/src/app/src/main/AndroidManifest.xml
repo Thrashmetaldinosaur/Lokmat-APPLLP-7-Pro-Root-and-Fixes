@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.appllp5.screenmodes" android:versionCode="8" android:versionName="1.7">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.appllp5.screenmodes" android:versionCode="9" android:versionName="1.8">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32" />
   <application android:label="APPLLP Screen Modes v1.7" android:allowBackup="false" android:hasCode="true">
     <meta-data android:name="xposedmodule" android:value="true" />

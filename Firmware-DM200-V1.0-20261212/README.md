@@ -8,7 +8,7 @@ Check your firmware first: `adb shell getprop ro.build.display.id`
 
 | What it does | Folder |
 | --- | --- |
-| App drawer with 10 icons, folders, Close all apps, Stay on charging, notification tap fix | [App-Drawer-Folders-CloseAll-StayOn-NotificationTap-v2.3.5](App-Drawer-Folders-CloseAll-StayOn-NotificationTap-v2.3.5/README.md) |
+| App drawer with 10 icons, folders that open right away, Close all apps, Stay on charging, notification tap fix | [App-Drawer-Folders-CloseAll-StayOn-NotificationTap-v2.4.1](App-Drawer-Folders-CloseAll-StayOn-NotificationTap-v2.4.1/README.md) |
 | Fahrenheit on watch faces, Wireless ADB tile, tile order | [OEM-Launcher-Weather-QuickSettings-v6.3](OEM-Launcher-Weather-QuickSettings-v6.3/README.md) |
 | Smaller notification cards | [Smaller-Notification-Cards-v3.5](Smaller-Notification-Cards-v3.5/README.md) |
 
@@ -19,7 +19,8 @@ The V1.2 versions of these three check the firmware name and do nothing on DM200
 | What it does | Folder | Checked on DM200 |
 | --- | --- | --- |
 | Hold the watch face to open Recents | [Home-LongPress-Opens-Recents](../Firmware-V1.2-20261201/Home-LongPress-Opens-Recents/README.md) | Tested, opens Recents |
-| Bigger square-screen apps | [Make-Square-Apps-Larger](../Firmware-V1.2-20261201/Make-Square-Apps-Larger/README.md) | Tested, the 0.72 scale becomes 0.85 |
+| Bigger square-screen apps | [Make-Square-Apps-Larger](../Firmware-V1.2-20261201/Make-Square-Apps-Larger/README.md) | Tested, the 0.72 scale becomes 0.85. Replaced by Square and rectangle modes below. |
+| Every app follows square and rectangle; better app drawer taps, also in tilt | [Square-and-Rectangle-Modes](../Firmware-V1.2-20261201/Square-and-Rectangle-Modes/README.md) | v1.8 tested after a restart: Chrome in square, drawer taps and long press in tilt |
 | Tilt tile, global tilt and All Apps touch fix | [System-Wide-Tilt-and-AllApps-Touch-Fix](../Firmware-V1.2-20261201/System-Wide-Tilt-and-AllApps-Touch-Fix/README.md) | Tilt and the tile tested; the touch fix loads |
 | Minimal black watch face | [Minimal-Black-Watch-Face](../Firmware-V1.2-20261201/Minimal-Black-Watch-Face/README.md) | Tested, date and Fahrenheit are right |
 | Lower DPI in chosen apps | [App-DPI-Lower-DPI-Per-App-v1.6](../Firmware-V1.2-20261201/App-DPI-Lower-DPI-Per-App-v1.6/README.md) | Log shows 150 DPI applied to Spotify and Suno |

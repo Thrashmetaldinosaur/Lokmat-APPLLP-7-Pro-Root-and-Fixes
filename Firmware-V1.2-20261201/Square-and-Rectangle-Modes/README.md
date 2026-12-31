@@ -1,8 +1,8 @@
 # Square and rectangle modes that work in every app
 
-One Vector (LSPosed) module for both the APPLLP 5 Pro and the APPLLP 7 Pro: `com.appllp5.screenmodes`, **APPLLP Screen Modes v1.7**. It replaces [Square Scale](../Make-Square-Apps-Larger/README.md).
+One Vector (LSPosed) module for both the APPLLP 5 Pro and the APPLLP 7 Pro: `com.appllp5.screenmodes`, **APPLLP Screen Modes v1.8**. It replaces [Square Scale](../Make-Square-Apps-Larger/README.md).
 
-APK SHA-256: `35572d210a1363c41ba9f3140a1d8dce4d37355df8f33183fce93264fc664e89`
+APK SHA-256: `f7a3727fe7e5d18edc0f6c90c42346fa57846fa771649d5a6ba7ead85f502be8`
 
 ## What was wrong
 
@@ -17,6 +17,8 @@ The Aspect ratio tile in the swipe-down panel cycles through off, square and rec
 - **Every app follows the tile**, including Chrome, Settings and the watch's own apps.
 - **Recents follows it too.** The cards and the two buttons under them shrink together.
 - **Taps land where they should** in apps that use a tap's real screen position, such as YouTube (new in v1.6).
+- **App drawer taps are more forgiving**, tilted or not (new in v1.8). The stock drawer ignored a tap if the finger slid even 2 pixels or stayed down longer than 0.35 seconds. Now it can slide up to 12 pixels and stay down up to 0.5 seconds.
+- **Long press in the app drawer works while the watch is tilted** (new in v1.8). Before, it did nothing with [system-wide tilt](../System-Wide-Tilt-and-AllApps-Touch-Fix/README.md) on.
 - **Sizes that fit the round screen:**
 
 | Mode | Stock | Module |
@@ -36,7 +38,7 @@ The Aspect ratio tile in the swipe-down panel cycles through off, square and rec
 ## Install
 
 ```
-adb install -r --no-incremental APPLLP5-Screen-Modes-v1.7.apk
+adb install -r --no-incremental APPLLP5-Screen-Modes-v1.8.apk
 adb push scope-all-apps.sh /data/local/tmp/
 adb shell su -c "sh /data/local/tmp/scope-all-apps.sh"
 adb shell su -c "/data/adb/lspd/cli modules enable com.appllp5.screenmodes"
@@ -60,9 +62,10 @@ Range 0.5 to 1.0. Applies the next time you pick that mode from the tile.
 
 ## Testing
 
+- **7 Pro, v1.8** (Dec 30 and 31, 2026), on V1.2 and DM200, upright and tilted 25 degrees: drawer taps that hold still, slide or last 0.38 seconds, long press and folders. Page swipes and quick settings were also checked on V1.2, and Chrome in square on DM200. Taps were sent by command. Not tested: taps inside other apps while tilted.
 - **7 Pro, v1.7** (Dec 30, 2026): after a reboot, the wrist-raise clock's window covers the full screen with YouTube in square behind it, and YouTube's bottom icons still work. The clock wasn't checked in rectangle.
 - **7 Pro, v1.6** (Dec 30, 2026): YouTube 21.45.82 bottom icons in square and rectangle, YouTube ReVanced bottom icons, Play Store and Settings taps, scrolling, and typing in Chrome with HeliBoard, all with taps sent by command. Not tested: pinch to zoom or pop-up menus.
-- **7 Pro** (build LOKMAT_APPLLP_7_PRO_C30_EN_V1.2_20261201, Dec 27, 2026): Chrome, Settings and recents in both modes, and the real tile through square, rectangle and off. v1.5 was loaded by restarting the launcher; the system part has been through a reboot only as v1.4, which has the same code there. Not tested on the V1.0 or DM200 firmware.
+- **7 Pro** (build LOKMAT_APPLLP_7_PRO_C30_EN_V1.2_20261201, Dec 27, 2026): Chrome, Settings and recents in both modes, and the real tile through square, rectangle and off. v1.5 was loaded by restarting the launcher; the system part has been through a reboot only as v1.4, which has the same code there. Not tested on the V1.0 firmware.
 - **5 Pro** (build LOKMAT_APPLLP_5_PRO_EN_20261017): earlier versions of the same module were tested in more apps. See the [5 Pro repo](https://github.com/Thrashmetaldinosaur/Lokmat-APPLLP-5-Pro-Root-Tweaks-and-Fixes/tree/main/Square-and-Rectangle-Modes).
 
 ## How it works
@@ -71,6 +74,7 @@ Range 0.5 to 1.0. Applies the next time you pick that mode from the tile.
 - Also in `system_server`, it replaces the answer of `Configuration.isSpecialApp()`, the firmware's list, with a short list of things that should stay full size.
 - In the launcher it shrinks the recents cards by the same scale. Recents is drawn in the home screen's own window, which has to stay full size.
 - In each app in the scope it corrects touches. The watch shrinks the app's window, and Android converts a touch's position inside the window (`getX()`) but leaves its raw position (`getRawX()`) in real screen pixels, while the app's own layout is still full size. YouTube's bottom bar appears to use the raw position. Each touch is rebuilt as it enters the window so both agree. When the modes are off they already agree and the touch is left alone.
+- In the launcher it also makes a touch's raw position agree with its corrected one. Tilt turns `getX()` but not `getRawX()`, and the app drawer compares the two, so in tilt every long press looked like a swipe. A finger that has moved less than 12 pixels is reported at the spot where it landed.
 
 There is no background script and no polling.
 

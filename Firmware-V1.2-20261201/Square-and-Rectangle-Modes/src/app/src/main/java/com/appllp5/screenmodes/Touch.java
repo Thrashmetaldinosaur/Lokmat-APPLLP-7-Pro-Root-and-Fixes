@@ -17,6 +17,9 @@ import de.robv.android.xposed.XposedHelpers;
  * Each touch is rebuilt as it enters a window so its raw position is the window's position plus the position
  * inside the window, which is what both are on an unshrunk screen. Touches that already match are left alone,
  * so nothing changes while the modes are off.
+ *
+ * The tilt module turns the picture the same way: getX() is turned back for the app and getRawX() isn't. The app
+ * drawer compares the two, so in tilt it took every hold for a drag. The same correction covers it.
  */
 final class Touch {
     private static boolean logged;
