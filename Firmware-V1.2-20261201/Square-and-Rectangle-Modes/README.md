@@ -63,7 +63,7 @@ Range 0.5 to 1.0. Applies the next time you pick that mode from the tile.
 
 ## Testing
 
-- **7 Pro, v1.9** (Dec 31, 2026), on V1.2, tilted 25 degrees: WhatsApp's send button, confirmed by hand. Also, with taps sent by command: typing, buttons beside the keyboard in YouTube ReVanced at full size and in square, YouTube ReVanced's bottom icons, and Settings. Not tested: tilt with rectangle, or v1.9 on DM200.
+- **7 Pro, v1.9** (Dec 31, 2026), on V1.2, tilted 25 degrees: WhatsApp's send button, confirmed by hand. Also, with taps sent by command: typing, buttons beside the keyboard in YouTube ReVanced at full size and in square, YouTube ReVanced's bottom icons, and Settings. On DM200: a button beside the keyboard in YouTube ReVanced's search. Not tested: tilt with rectangle.
 - **7 Pro, v1.8** (Dec 30 and 31, 2026), on V1.2 and DM200, upright and tilted 25 degrees: drawer taps that hold still, slide or last 0.38 seconds, long press and folders. Page swipes and quick settings were also checked on V1.2, and Chrome in square on DM200. Taps were sent by command.
 - **7 Pro, v1.7** (Dec 30, 2026): after a reboot, the wrist-raise clock's window covers the full screen with YouTube in square behind it, and YouTube's bottom icons still work. The clock wasn't checked in rectangle.
 - **7 Pro, v1.6** (Dec 30, 2026): YouTube 21.45.82 bottom icons in square and rectangle, YouTube ReVanced bottom icons, Play Store and Settings taps, scrolling, and typing in Chrome with HeliBoard, all with taps sent by command. Not tested: pinch to zoom or pop-up menus.
